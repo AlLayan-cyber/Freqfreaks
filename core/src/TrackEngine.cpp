@@ -457,6 +457,44 @@ void TrackEngine::updateCompensation (const TrackParams& p) noexcept
 void TrackEngine::process (float* left, float* right, int numSamples,
                            const TrackParams& params, const ReferenceSnapshot& reference) noexcept
 {
+    // A NaN or Inf from upstream would poison every filter state for good: silence it here.
+    // (Cheap: one pass, and the replacement loop runs only when something is wrong.)
+    float sum = 0.0f;
+    for (int i = 0; i < numSamples; ++i)
+        sum += left[i] + right[i];
+    if (! std::isfinite (sum))
+        for (int i = 0; i < numSamples; ++i)
+        {
+            if (! std::isfinite (left[i]))  left[i] = 0.0f;
+            if (! std::isfinite (right[i])) right[i] = 0.0f;
+        }
+
+    // Cut the block at the analysis frames: the control is updated after every frame, exactly
+    // where it completes, whatever the host's buffer size. With blocks that are a divisor of the
+    // hop (the usual powers of two up to 512 at 48 kHz) the frames already end on block
+    // boundaries, so nothing changes for them.
+    for (int done = 0; done < numSamples;)
+    {
+        const int len = std::min (numSamples - done, analyzer.samplesUntilFrame());
+        processChunk (left + done, right + done, len, params, reference);
+        done += len;
+    }
+
+    // Last line of defence: if the output is not finite after all, start clean.
+    float out = 0.0f;
+    for (int i = 0; i < numSamples; ++i)
+        out += left[i] + right[i];
+    if (! std::isfinite (out))
+    {
+        reset();
+        std::fill (left, left + numSamples, 0.0f);
+        std::fill (right, right + numSamples, 0.0f);
+    }
+}
+
+void TrackEngine::processChunk (float* left, float* right, int numSamples,
+                                const TrackParams& params, const ReferenceSnapshot& reference) noexcept
+{
     if (analyzer.process (left, right, numSamples) > 0)
         updateControl (params, reference);
     else

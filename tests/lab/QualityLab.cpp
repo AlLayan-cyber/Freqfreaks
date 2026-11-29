@@ -11,7 +11,11 @@
 //
 //   freqfreaks_lab stems <track.wav> <reference.wav> <out-dir> [--amount 0.7] [--space 1] [--sharp 0]
 //       Your own audio: the track yields to the reference. Writes processed.wav, delta.wav
-//       and report.md (levels, loudness, mono, correlation, transients, stability).
+//       and report.md (levels, loudness, mono, correlation, stability).
+//
+//   freqfreaks_lab compare <dry.wav> <processed.wav> <reference.wav> <out-dir>
+//       A render from any plug-in (FreqFreaks, Trackspacer, ...) against its dry source: the
+//       render's latency is found by cross-correlation, then the same report is written.
 //
 // Objective measurements only. Whether something sounds better is a listening question;
 // the report says so where it matters.
@@ -130,9 +134,74 @@ void suiteLatency()
 //==============================================================================
 void suiteBlockInvariance()
 {
-    md << "\n## 2. Зависимость от размера буфера\n\nОдин и тот же материал с разными размерами блока. Управление обновляется на границе блока, "
-          "поэтому полного совпадения не ожидается; важно, насколько велика разница.\n\n";
+    md << "\n## 2. Зависимость от размера буфера\n\n";
     const double rate = 48000.0;
+
+    // (a) The track's own engine: a stationary reference, the track itself starts and stops.
+    // The reference's analysis does not change, so only the engine's own timing is measured.
+    md << "**(а) Собственный движок трека.** Референс неподвижен (шум в полосе 2 кГц), трек — розовый шум, 300 мс звучит / 700 мс "
+          "тишина. Время, за которое трек освобождает 50% глубины после своего начала, и возврат после конца; Duck. Должно не зависеть от буфера.\n\n";
+    md << "| Буфер | Освобождение до 50% | Возврат до 50% |\n|---|---|---|\n";
+    const double seconds = quick ? 5.0 : 9.0;
+    auto refNoise = pink (rate, seconds, 0.08f, 71);
+    {
+        ff::BiquadState a, b;
+        const auto c = ff::BiquadCoeffs::bandpass (rate, 2000.0, 1.0);
+        for (auto& v : refNoise)
+            v = b.process (a.process (v, c), c);
+    }
+    const auto refStill = dual (refNoise);
+    auto gated = pink (rate, seconds, 0.12f, 72);
+    for (size_t i = 0; i < gated.size(); ++i)
+    {
+        const double ph = std::fmod ((double) i / rate, 1.0);
+        gated[i] *= (float) (ph < 0.3 ? std::min (1.0, ph / 0.002) : std::max (0.0, 1.0 - (ph - 0.3) / 0.002));
+    }
+    const auto trackGated = dual (gated);
+    double spread50 = 0.0, spreadRel = 0.0, first50 = 0.0, firstRel = 0.0;
+    bool firstCase = true;
+    for (int block : { 256, 1024, 2048 })
+    {
+        RunOptions o;
+        o.rate = rate;
+        o.block = block;
+        o.params = defaults();
+        o.params.speed = 1.0f;
+        o.params.spaceAmount = 0.0f;
+        const auto r = run (trackGated, &refStill, o);
+        const auto in = delayed (mid (trackGated), r.latency), out = mid (r.out);
+        const size_t step = (size_t) (0.002 * rate);
+        const int steps = 500;
+        std::vector<double> att (steps, 0.0);
+        int periods = 0;
+        for (double p0 = 2.0; p0 + 1.0 <= seconds; p0 += 1.0, ++periods)
+            for (int k = 0; k < steps; ++k)
+            {
+                const size_t a = (size_t) (p0 * rate) + (size_t) r.latency + (size_t) k * step;
+                att[(size_t) k] += bandDb (in, rate, 2000.0, 4.0, a, a + step * 2) - bandDb (out, rate, 2000.0, 4.0, a, a + step * 2);
+            }
+        double depth = 0.0;
+        for (int k = 100; k < 145; ++k)
+            depth = std::max (depth, att[(size_t) k] / periods);
+        int t50 = -1, r50 = -1;
+        for (int k = 0; k < 145 && t50 < 0; ++k)
+            if (att[(size_t) k] / periods >= 0.5 * depth) t50 = k;
+        for (int k = 152; k < steps && r50 < 0; ++k)
+            if (att[(size_t) k] / periods <= 0.5 * depth) r50 = k;
+        const double tMs = t50 * 2.0, rMs = r50 < 0 ? 700.0 : r50 * 2.0 - 300.0;
+        if (firstCase)
+            first50 = tMs, firstRel = rMs, firstCase = false;
+        spread50 = std::max (spread50, std::abs (tMs - first50));
+        spreadRel = std::max (spreadRel, std::abs (rMs - firstRel));
+        md << "| " << block << " | " << f1 (tMs) << " мс | " << f1 (rMs) << " мс после конца |\n";
+    }
+    md << "\n";
+    hard (spread50 <= 6.0 && spreadRel <= 12.0, "время реакции движка трека не зависит от буфера (256 / 1024 / 2048, допуск ±6 / ±12 мс)");
+
+    // (b) The whole picture with a moving reference: the reference's analysis reaches the track
+    // once per block, so a bigger block brings it in earlier or later (see the audit, 4.2).
+    md << "\n**(б) С подвижным референсом** (гитара → вокал). Анализ референса передаётся треку раз за блок, поэтому при большом буфере "
+          "он приходит «крупнее» — это отдельная причина (аудит, раздел 4.2).\n\n";
     const auto sc = guitarVsVoice (rate, quick ? 4.0 : 8.0);
     RunOptions o;
     o.rate = rate;
@@ -153,8 +222,8 @@ void suiteBlockInvariance()
         md << "| " << block << " | " << f1 (db) << " дБ относительно сигнала |\n";
     }
     md << "\n";
-    known (worst < -40.0, "разница между размерами буфера ниже −40 дБ (неслышно); при буфере ≥ 1000 управление обновляется "
-                          "реже, чем идут кадры анализа (см. аудит, раздел 4.1)");
+    known (worst < -40.0, "разница между размерами буфера с подвижным референсом ниже −40 дБ; анализ референса приходит раз за блок "
+                          "(аудит, раздел 4.2)");
 }
 
 //==============================================================================
@@ -601,7 +670,7 @@ void suiteRobustness()
         bool recovered = true;
         for (size_t i = res.out.size() - (size_t) rate / 2; i < res.out.size(); ++i)
             recovered = recovered && std::isfinite (res.out.l[i]) && std::isfinite (res.out.r[i]);
-        known (recovered, std::string (kind == 0 ? "NaN" : "Inf") + " в одном сэмпле входа: выход восстанавливается (сейчас остаётся испорченным до сброса плагина)");
+        hard (recovered, std::string (kind == 0 ? "NaN" : "Inf") + " в одном сэмпле входа: выход восстанавливается сам");
     }
     // A NaN in the reference's audio: does it reach the track that yields to it (through the analysis)?
     {
@@ -662,6 +731,109 @@ void report (const std::string& path)
 }
 
 //==============================================================================
+/** Report on a dry track, the same track after processing (aligned), and the reference. */
+void describe (const Stereo& in, const Stereo& outSig, const Stereo& reference, double rate, const std::vector<ff::Budget>* budgets)
+{
+    const size_t from = (size_t) std::min ((double) in.size() / 4.0, rate);
+    md << "| Показатель | До | После |\n|---|---|---|\n";
+    md << "| Громкость K (без гейта) | " << f2 (loudnessK (in, rate, from)) << " | " << f2 (loudnessK (outSig, rate, from)) << " |\n";
+    const double frames = (double) (in.size() - from);
+    md << "| Уровень в моно (Mid), дБFS RMS | " << f2 (energyDb (mid (in), from) - 10.0 * std::log10 (frames)) << " | "
+       << f2 (energyDb (mid (outSig), from) - 10.0 * std::log10 (frames)) << " |\n";
+    for (double hz : { 250.0, 1000.0, 2500.0, 6000.0 })
+        md << "| Корреляция L/R " << hz << " Гц | " << f2 (bandCorrelation (in, rate, hz, 2.0, from)) << " | " << f2 (bandCorrelation (outSig, rate, hz, 2.0, from)) << " |\n";
+    md << "\n| Полоса | Изменение уровня трека | Уровень референса |\n|---|---|---|\n";
+    const auto refMid = mid (reference);
+    for (double hz : { 60.0, 125.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0 })
+        md << "| " << hz << " Гц | " << f2 (bandDb (mid (outSig), rate, hz, 1.4, from) - bandDb (mid (in), rate, hz, 1.4, from)) << " дБ | "
+           << f1 (bandDb (refMid, rate, hz, 1.4, from) - 10.0 * std::log10 ((double) (refMid.size() - std::min (from, refMid.size())) + 1.0)) << " дБ |\n";
+    // Stability of the change, measured on the audio itself (works for any plug-in's render):
+    // the level difference in 50 ms windows in the band where the reference is loudest.
+    double loudHz = 1000.0, loudDb = -300.0;
+    for (double hz : { 125.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0 })
+    {
+        const double d = bandDb (refMid, rate, hz, 1.4, from);
+        if (d > loudDb) loudDb = d, loudHz = hz;
+    }
+    std::vector<double> diffs;
+    const size_t w = (size_t) (0.05 * rate);
+    const auto mi = mid (in), mo = mid (outSig);
+    for (size_t a = from; a + w < in.size(); a += w)
+    {
+        const double di = bandDb (mi, rate, loudHz, 2.0, a, a + w), dout = bandDb (mo, rate, loudHz, 2.0, a, a + w);
+        if (di > -200.0)
+            diffs.push_back (dout - di);
+    }
+    double s = 0, s2 = 0;
+    for (double v : diffs) s += v, s2 += v * v;
+    const double n = std::max<double> (1.0, (double) diffs.size());
+    md << "\nВ полосе, где референс громче всего (" << loudHz << " Гц): средний вырез " << f2 (s / n) << " дБ, колебание во времени (σ, окна 50 мс) "
+       << f2 (std::sqrt (std::max (0.0, s2 / n - (s / n) * (s / n)))) << " дБ.\n";
+    if (budgets != nullptr && ! budgets->empty())
+    {
+        double maxDepth = 0.0;
+        for (size_t k = budgets->size() / 4; k < budgets->size(); ++k)
+            for (int b = 0; b < ff::kNumBands; ++b)
+                maxDepth = std::max (maxDepth, (double) ((*budgets)[k].eq[(size_t) b] + (*budgets)[k].space[(size_t) b]));
+        md << "Самое сильное освобождение по оценке FreqFreaks: " << f1 (maxDepth) << " дБ.\n";
+    }
+    md << "Пик 2-й разности выход/вход (щелчки): " << f2 (peakSecondDifference (outSig.l, from, outSig.size()) / std::max (1e-9, peakSecondDifference (in.l, from, in.size()))) << ".\n";
+}
+
+/** Delay of b against a (b later), by cross-correlation over +-maxLag samples of the Mid. */
+int findLag (const Stereo& a, const Stereo& b, int maxLag)
+{
+    const auto ma = mid (a), mb = mid (b);
+    const size_t len = std::min ({ ma.size(), mb.size(), (size_t) 48000 * 20 });
+    double best = -1e300;
+    int bestLag = 0;
+    for (int lag = 0; lag <= maxLag; ++lag)
+    {
+        double c = 0.0;
+        for (size_t i = (size_t) lag; i < len; i += 2)
+            c += (double) ma[i - (size_t) lag] * mb[i];
+        if (c > best)
+            best = c, bestLag = lag;
+    }
+    return bestLag;
+}
+
+int compare (int argc, char** argv)
+{
+    // compare <dry.wav> <processed.wav> <reference.wav> <out-dir>: measure someone's render.
+    Stereo dry, processed, reference;
+    double r1 = 0, r2 = 0, r3 = 0;
+    if (argc < 6 || ! readWav (argv[2], dry, r1) || ! readWav (argv[3], processed, r2) || ! readWav (argv[4], reference, r3))
+    {
+        std::printf ("cannot read the WAV files\n");
+        return 2;
+    }
+    if (std::abs (r1 - r2) > 0.5 || std::abs (r1 - r3) > 0.5)
+    {
+        std::printf ("the files have different sample rates\n");
+        return 2;
+    }
+    const int lag = findLag (dry, processed, (int) (0.2 * r1));
+    Stereo aligned;
+    aligned.l = delayed (dry.l, lag);
+    aligned.r = delayed (dry.r, lag);
+    const size_t n = std::min (aligned.size(), processed.size());
+    aligned.l.resize (n); aligned.r.resize (n); processed.l.resize (n); processed.r.resize (n);
+    md << "# Отчёт по рендеру\n\nИсходник: `" << argv[2] << "`, рендер: `" << argv[3] << "`, референс: `" << argv[4] << "`, " << r1
+       << " Гц. Задержка рендера найдена по корреляции: " << lag << " сэмплов (" << f1 (lag * 1000.0 / r1) << " мс).\n\n";
+    describe (aligned, processed, reference, r1, nullptr);
+    const std::string path = std::string (argv[5]) + "/report.md";
+    FILE* f = std::fopen (path.c_str(), "wb");
+    if (f != nullptr)
+    {
+        const auto s = md.str();
+        std::fwrite (s.data(), 1, s.size(), f);
+        std::fclose (f);
+    }
+    std::printf ("wrote %s\n", path.c_str());
+    return 0;
+}
+
 int stems (int argc, char** argv)
 {
     if (argc < 5)
@@ -701,38 +873,9 @@ int stems (int argc, char** argv)
     writeWav (outDir + "/processed.wav", r.out, rate);
     writeWav (outDir + "/delta.wav", delta, rate);
 
-    const size_t from = (size_t) std::min ((double) in.size() / 4.0, rate);
     md << "# FreqFreaks — отчёт по вашим стемам\n\nТрек: `" << argv[2] << "`, референс: `" << argv[3] << "`, " << rate << " Гц, "
        << f1 ((double) in.size() / rate) << " с. Amount " << f2 (o.params.amount) << ", Space " << f2 (o.params.spaceAmount) << ", Sharp " << f2 (o.params.sharp) << ".\n\n";
-    md << "| Показатель | До | После |\n|---|---|---|\n";
-    md << "| Громкость K (без гейта) | " << f2 (loudnessK (in, rate, from)) << " | " << f2 (loudnessK (r.out, rate, from)) << " |\n";
-    const double frames = (double) (in.size() - from);
-    md << "| Уровень в моно (Mid), дБFS RMS | " << f2 (energyDb (mid (in), from) - 10.0 * std::log10 (frames)) << " | "
-       << f2 (energyDb (mid (r.out), from) - 10.0 * std::log10 (frames)) << " |\n";
-    for (double hz : { 250.0, 1000.0, 2500.0, 6000.0 })
-        md << "| Корреляция L/R " << hz << " Гц | " << f2 (bandCorrelation (in, rate, hz, 2.0, from)) << " | " << f2 (bandCorrelation (r.out, rate, hz, 2.0, from)) << " |\n";
-    md << "\n| Полоса | Изменение уровня трека | Уровень референса |\n|---|---|---|\n";
-    const auto refMid = mid (reference);
-    for (double hz : { 60.0, 125.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0 })
-        md << "| " << hz << " Гц | " << f2 (bandDb (mid (r.out), rate, hz, 1.4, from) - bandDb (mid (in), rate, hz, 1.4, from)) << " дБ | "
-           << f1 (bandDb (refMid, rate, hz, 1.4, from) - 10.0 * std::log10 ((double) (refMid.size() - from))) << " дБ |\n";
-    double maxDepth = 0.0, depthStd = 0.0;
-    {
-        std::vector<double> d;
-        for (size_t k = r.budgets.size() / 4; k < r.budgets.size(); ++k)
-        {
-            double m = 0;
-            for (int b = 0; b < ff::kNumBands; ++b)
-                m = std::max (m, (double) (r.budgets[k].eq[(size_t) b] + r.budgets[k].space[(size_t) b]));
-            d.push_back (m);
-            maxDepth = std::max (maxDepth, m);
-        }
-        double s = 0, s2 = 0;
-        for (double v : d) s += v, s2 += v * v;
-        depthStd = std::sqrt (std::max (0.0, s2 / (double) d.size() - (s / (double) d.size()) * (s / (double) d.size())));
-    }
-    md << "\nСамое сильное освобождение: " << f1 (maxDepth) << " дБ; его колебание во времени (σ): " << f2 (depthStd) << " дБ.\n";
-    md << "Пик 2-й разности выход/вход (щелчки): " << f2 (peakSecondDifference (r.out.l, from, r.out.size()) / std::max (1e-9, peakSecondDifference (in.l, from, in.size()))) << ".\n";
+    describe (in, r.out, reference, rate, &r.budgets);
     md << "\nФайлы: `processed.wav` (обработанный трек, с задержкой плагина) и `delta.wav` (что убрано). Прослушайте оба.\n";
     const std::string path = outDir + "/report.md";
     FILE* f = std::fopen (path.c_str(), "wb");
@@ -757,7 +900,10 @@ int main (int argc, char** argv)
     }
     if (argc >= 5 && std::string (argv[1]) == "stems")
         return stems (argc, argv);
+    if (argc >= 6 && std::string (argv[1]) == "compare")
+        return compare (argc, argv);
     std::printf ("usage:\n  freqfreaks_lab report <report.md> [--quick]\n"
-                 "  freqfreaks_lab stems <track.wav> <reference.wav> <out-dir> [--amount 0.7] [--space 1] [--sharp 0] [--speed 0.3]\n");
+                 "  freqfreaks_lab stems <track.wav> <reference.wav> <out-dir> [--amount 0.7] [--space 1] [--sharp 0] [--speed 0.3]\n"
+                 "  freqfreaks_lab compare <dry.wav> <processed.wav> <reference.wav> <out-dir>\n");
     return 2;
 }

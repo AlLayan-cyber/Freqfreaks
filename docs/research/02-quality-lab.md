@@ -18,6 +18,9 @@ build/tests/freqfreaks_lab report lab-report.md --quick
 
 # ваши стемы: трек уступает референсу
 build/tests/freqfreaks_lab stems guitar.wav vocal.wav out/ --amount 0.7 --space 1 --sharp 0
+
+# готовый рендер любого плагина против исходника (для сравнения с Trackspacer и др.)
+build/tests/freqfreaks_lab compare guitar-dry.wav guitar-trackspacer.wav vocal.wav out/
 ```
 
 Для стемов: WAV PCM 16/24/32 бит или float 32, моно или стерео, одинаковая частота у обоих файлов,

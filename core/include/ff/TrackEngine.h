@@ -71,6 +71,10 @@ public:
     void reset() noexcept;
     int latencySamples() const noexcept                 { return lookahead; }
 
+    /** Any block size: the block is cut at the analysis frame boundaries, so the control
+        follows every frame and the result does not depend on the host's buffer size.
+        Non-finite input samples (NaN, Inf) are replaced by silence; if the state is ever
+        corrupted anyway, the engine resets itself instead of outputting NaN forever. */
     void process (float* left, float* right, int numSamples,
                   const TrackParams& params, const ReferenceSnapshot& reference) noexcept;
 
@@ -114,6 +118,8 @@ private:
     PeakArray peakTargets {};
     std::array<int, kNumBands> finePerBand {};
     void processChains (float* left, float* right, int numSamples) noexcept;
+    void processChunk (float* left, float* right, int numSamples,
+                       const TrackParams& params, const ReferenceSnapshot& reference) noexcept;
 
     double rate = 48000.0;
     Analyzer analyzer;

@@ -37,6 +37,9 @@ public:
     const FineArray& fineSideDb() const noexcept  { return fineSide; }
 
     int hopSize() const noexcept              { return hop; }
+
+    /** Samples still to come before the next analysis frame (1..hop). */
+    int samplesUntilFrame() const noexcept    { return hop - samplesSinceFrame; }
     double frameRateHz() const noexcept       { return rate / (double) hop; }
 
 private:
