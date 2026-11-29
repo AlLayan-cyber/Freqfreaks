@@ -73,6 +73,8 @@ sudo apt install libasound2-dev libx11-dev libxrandr-dev libxinerama-dev libxcur
 
 ## Тесты
 
+**Лаборатория качества и аудит DSP:** [docs/research/](docs/research/) — технический аудит ([01-audit.md](docs/research/01-audit.md)), описание лаборатории ([02-quality-lab.md](docs/research/02-quality-lab.md)) и её последний отчёт ([lab-report.md](docs/research/lab-report.md)). `freqfreaks_lab stems трек.wav референс.wav папка/` прогоняет ваши стемы.
+
 ```bash
 cd build && ctest --output-on-failure
 ```

@@ -73,3 +73,8 @@ if (FREQFREAKS_BUILD_PLUGINS)
         juce::juce_recommended_config_flags)
     add_test (NAME studio-one-name COMMAND freqfreaks_studio_one_name)
 endif()
+
+# DSP quality lab (core only): measurements and a Markdown report; also runs on your own stems.
+add_executable (freqfreaks_lab lab/QualityLab.cpp lab/LabSupport.cpp)
+target_link_libraries (freqfreaks_lab PRIVATE freqfreaks_core)
+add_test (NAME lab COMMAND freqfreaks_lab report ${CMAKE_BINARY_DIR}/lab-report.md --quick)
