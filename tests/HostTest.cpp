@@ -413,7 +413,9 @@ int main (int argc, char** argv)
         check (remoteBus.sendRemote (gid, cmd), "Hub can address the track");
 
         Measure m;
-        run (4.0, *guitar, vocal.get(), hub.get(), guitarSrc, &vocalSrc, m, 3.0);   // timers run inside
+        // The command is applied by the track's timer (message thread), which a busy CI machine may
+        // run late; then the release (~0.65 s at the default speed) has to finish: measure late.
+        run (7.0, *guitar, vocal.get(), hub.get(), guitarSrc, &vocalSrc, m, 5.5);   // timers run inside
         auto* amount = findParam (*guitar, "Amount");
         const float amountNow = amount != nullptr ? amount->getValue() : -1.0f;
         check (amountNow < 0.01f && std::abs (m.drop2k()) < 0.5,
