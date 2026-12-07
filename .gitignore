@@ -5,3 +5,4 @@ build*/
 .DS_Store
 *.swp
 CMakeUserPresets.json
+site/_build/

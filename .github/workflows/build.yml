@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: ${{ matrix.name }}
@@ -67,3 +70,38 @@ jobs:
         with:
           name: FreqFreaks-${{ matrix.name }}
           path: dist
+
+      # One zip per system for the release page and the website's download buttons.
+      - name: Zip for release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: cd dist && cmake -E tar cf "../FreqFreaks-${{ matrix.name }}.zip" --format=zip .
+
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: release-${{ matrix.name }}
+          path: FreqFreaks-${{ matrix.name }}.zip
+
+  # Pushing a tag such as v0.3.0 publishes a GitHub release with the three zips
+  # and the manual; the website links to releases/latest.
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: release
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp docs/FreqFreaks-manual-ru.pdf release/FreqFreaks-manual-ru.pdf
+          ls -la release
+          gh release create "$GITHUB_REF_NAME" release/* --title "FreqFreaks ${GITHUB_REF_NAME#v}" --generate-notes

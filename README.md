@@ -84,6 +84,18 @@ cd build && ctest --output-on-failure
 
 `freqfreaks_snapshot <папка>` рендерит настоящие окна Track и Hub в PNG после короткого демо-микса.
 
+## Сайт и релизы
+
+Сайт плагинов лежит в `site/` (главная, «Скачать», руководство, планы, вопросы). Собрать и проверить ссылки локально:
+
+```bash
+python3 site/build.py            # → site/_build/, открыть index.html
+```
+
+Workflow `site` выкладывает его на GitHub Pages из ветки по умолчанию (Settings → Pages → Source: GitHub Actions).
+Тег `vX.Y.Z` (`git tag v0.3.0 && git push origin v0.3.0`) запускает релиз: `FreqFreaks-windows.zip`, `-macos.zip`, `-linux.zip`
+и PDF-руководство — на них ведут кнопки «Скачать» на сайте.
+
 ## Устройство
 
 ```

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство FreqFreaks — каждая ручка Track и Hub</title>
+<meta name="description" content="Краткое руководство по FreqFreaks: быстрый старт, все ручки Track и Hub, настройки Space Amount для баса, вокала, гитар и пэдов.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- @header -->
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="kicker">Руководство · версия __VERSION__</div>
+      <h1>Как пользоваться FreqFreaks</h1>
+      <p>Быстрый старт, картинка и короткое описание для каждой ручки и настройки по инструментам. В самом плагине наведи мышь на ручку — подсказка появится в блоке «Описание».</p>
+    </div>
+  </div>
+  <div class="wrap doc">
+    <aside class="toc" aria-label="Содержание">
+      <p>Содержание</p>
+      <ol>
+        <li><a href="#install">1. Установка</a></li>
+        <li><a href="#start">2. Быстрый старт</a></li>
+        <li><a href="#track">3. FreqFreaks Track</a></li>
+        <li><a href="#hub">4. FreqFreaks Hub</a></li>
+        <li><a href="#instruments">5. Стерео и инструменты</a></li>
+        <li><a href="#faq">6. Частые вопросы</a></li>
+      </ol>
+      <a class="btn btn-ghost btn-sm dl" href="files/FreqFreaks-manual-ru.pdf">Скачать PDF</a>
+    </aside>
+    <div>
+<section id="install">
+<h2>1. Установка</h2>
+<p>Скачай архив для своей системы на странице <a href="download.html">«Скачать»</a> и скопируй плагины в папку DAW — пошаговая инструкция для Windows, macOS и Linux там же, в разделе <a href="download.html#install">«Установка»</a>.</p>
+<div class="note warn"><p><b>Track и Hub — всегда из одной сборки,</b> иначе они не видят друг друга («Hub не найден»).</p></div>
+</section>
+
+<section id="start">
+<h2>2. Быстрый старт</h2>
+<ol>
+  <li>Поставь <b>FreqFreaks Track</b> на гитару и на вокал.</li>
+  <li>На гитаре в поле <b>«Уступает»</b> выбери вокал — гитара начнёт освобождать место там, где мешает голосу.</li>
+  <li>Крути <b>Amount</b> (сколько освобождать), сравнивай кнопками <b>A / B</b>.</li>
+  <li><b>Space Amount</b> выбери по таблице «Стерео по инструментам» (<a href="#instruments">раздел 5</a>).</li>
+  <li>По желанию — <b>FreqFreaks Hub</b> на мастер, чтобы видеть и подправлять весь микс.</li>
+</ol>
+</section>
+
+<section id="track">
+<h2>3. FreqFreaks Track — каждая ручка</h2>
+<a class="shot" href="img/screens/track.png" data-zoom><img src="img/screens/track.png" alt="Окно FreqFreaks Track" loading="lazy"></a>
+<p class="dim" style="font-size:.9rem;margin-top:10px">Окно Track в режиме Expert. Наведи мышь на любую ручку — справа внизу, в блоке «Подсказка», появится её описание.</p>
+
+<h3>Верхняя строка</h3>
+<div class="ctl-grid">
+  <div class="ctl"><div class="pic"><img src="img/ui/track-name.png" alt="Имя трека" loading="lazy"></div><div><b>Имя трека</b>Берётся из DAW и меняется при переименовании. Клик — своё имя; сотри его — снова из DAW.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-colour.png" alt="Цвет трека" loading="lazy"></div><div><b>Цвет трека</b>Из DAW. Клик — выбрать свой. Этим цветом трек виден у других и в Hub.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-listen.png" alt="Прослушка" loading="lazy"></div><div><b>Прослушка</b>Клик — <b>Delta</b>: слышно только то, что убрано. Правый клик — Δ EQ, Δ Space, вход, <b>референс</b>, <b>трек + референс</b>. Выключи перед экспортом!</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-reference.png" alt="Уступает" loading="lazy"></div><div><b>Уступает</b>Трек, которому освобождать место. «нет» — трек никому не уступает (он сам референс).</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-ab.png" alt="A / B" loading="lazy"></div><div><b>A / B</b>A — без обработки (с той же задержкой), B — с обработкой. Сравнивай почаще.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-levels.png" alt="Simple / Detail / Expert" loading="lazy"></div><div><b>Simple / Detail / Expert</b>Сколько показывать: главное → спектр, Атака/Релиз, Sharp → все настройки.</div></div>
+</div>
+
+<h3>Главные ручки</h3>
+<div class="ctl-grid">
+  <div class="ctl"><div class="pic"><img src="img/ui/track-amount.png" alt="Amount" loading="lazy"></div><div><b>Amount</b>Сколько места освобождать. Начни с 50–70% (по умолчанию 70%). Двойной клик — 70%.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-spaceamount.png" alt="Space Amount — стерео" loading="lazy"></div><div><b>Space Amount — стерео</b>Какую часть освобождения делать раздвижкой в стороны вместо EQ. 100% — решает плагин, <b>0% — стерео не трогается, только EQ</b>, выше 100% — шире. Сколько ставить — <a href="#instruments">раздел 5</a>.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-link.png" alt="Link" loading="lazy"></div><div><b>Link</b>EQ добирает то, что не успел Space. Держи включённым; выключенный — модули работают независимо.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-speed.png" alt="Скорость" loading="lazy"></div><div><b>Скорость</b>Rider — плавно, по фразам (вокал, пэды). Duck — быстро, по нотам (бочка, бас).</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-attackrelease.png" alt="Атака / Релиз" loading="lazy"></div><div><b>Атака / Релиз</b>Кольцо на спектре: внутри Release, ободок Attack. «auto» — следуют за Скоростью. Потяни — станут ручными, двойной клик — снова авто.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-sharp.png" alt="Sharp" loading="lazy"></div><div><b>Sharp</b>Ширина вырезов. <b>0% — мягко, как задумано</b>. До 50% — уже. Выше 50% — узкие вырезы точно на конфликте (против резонансов). Чем больше, тем резче.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-spacemode.png" alt="Режим Space" loading="lazy"></div><div><b>Режим Space</b>Spread — в обе стороны (по умолчанию). Pan Away — сдвиг в одну сторону. Decorrelate — расширяет моно-источник. Не для ударных и баса.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-panside.png" alt="Сторона для Pan Away" loading="lazy"></div><div><b>Сторона для Pan Away</b>Auto — выберет плагин; L / R — куда сдвигать. Похожие инструменты разводи в разные стороны.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-output.png" alt="Output" loading="lazy"></div><div><b>Output</b>Ручная громкость ±12 дБ. Справа видно, сколько добавила автокомпенсация.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-spacecomp.png" alt="Space comp" loading="lazy"></div><div><b>Space comp</b>Держит громкость ровной, когда крутишь Space Amount (широкое звучит громче). Обычно включено.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-auto.png" alt="Auto" loading="lazy"></div><div><b>Auto</b>Возвращает громкость, которую трек потерял от освобождения (до +6 дБ). Для честного A/B.</div></div>
+</div>
+
+<h3>Графики</h3>
+<div class="ctl-grid">
+  <div class="ctl wide"><div class="pic"><img src="img/ui/track-spectrum.png" alt="Спектр" loading="lazy"></div><div><b>Спектр</b>Заливка — трек до, линия — после, пунктир — референс (в цвет его дорожки). Сверху волна подавления: <span class="space">бирюзовое</span> — Space, <span class="eq">янтарное</span> — EQ, <span class="red">красная кромка</span> — места не хватило.</div></div>
+  <div class="ctl wide"><div class="pic"><img src="img/ui/track-budget.png" alt="Бюджет освобождения" loading="lazy"></div><div><b>Бюджет освобождения</b>Столбик на каждую полосу частот: сколько сделал Space, сколько EQ и сколько не хватило. Справа — итог.</div></div>
+</div>
+
+<h3>Expert</h3>
+<div class="ctl-grid">
+  <div class="ctl"><div class="pic"><img src="img/ui/track-range.png" alt="Range" loading="lazy"></div><div><b>Range</b>Янтарные края тянутся мышью: плагин работает только между ними (60 Гц – 14 кГц). Колесо — точно, двойной клик — по умолчанию.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-depth.png" alt="Depth" loading="lazy"></div><div><b>Depth</b>Самый глубокий вырез EQ (6 дБ). Больше — сильнее, но риск «дыр» в звуке.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-bassmono.png" alt="Bass Mono" loading="lazy"></div><div><b>Bass Mono</b>Ниже бирюзовой границы стерео не трогается — низ в моно (150 Гц; обычно 120–200). Бледнеет, если Space Amount 0%.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-monosafety.png" alt="Mono Safety" loading="lazy"></div><div><b>Mono Safety</b>Сколько Space может увести из центра — максимум, что трек потеряет в моно. 3 дБ — осторожно, 6 дБ — по умолчанию.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/track-sensitivity.png" alt="Чувствительность" loading="lazy"></div><div><b>Чувствительность</b>Насколько референс должен перекрываться, чтобы трек начал уступать. Больше — уступает чаще.</div></div>
+</div>
+<p>Размер окна: тяни за правый нижний угол (60–200%) или клик по логотипу → меню размеров и «О плагине».</p>
+</section>
+
+<section id="hub">
+<h2>4. FreqFreaks Hub — на мастере</h2>
+<a class="shot" href="img/screens/hub-map.png" data-zoom><img src="img/screens/hub-map.png" alt="Окно FreqFreaks Hub" loading="lazy"></a>
+<p class="dim" style="font-size:.9rem;margin-top:10px">Слева — треки, которые уступают; в центре — карта маскировки; справа — подсказки. Треки-референсы видны только во вкладке «Матрица».</p>
+<div class="ctl-grid">
+  <div class="ctl"><div class="pic"><img src="img/ui/hub-total.png" alt="Total Amount" loading="lazy"></div><div><b>Total Amount</b>Умножает Amount на всех треках сразу: больше / меньше освобождения на весь микс.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/hub-space.png" alt="Space Amount" loading="lazy"></div><div><b>Space Amount</b>То же для стерео-доли. 0% — весь микс без раздвижки, только EQ.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/hub-bypass.png" alt="Bypass · A / B" loading="lazy"></div><div><b>Bypass · A / B</b>Bypass — выключить FreqFreaks везде. A / B — весь микс до и после.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/hub-mono.png" alt="Потеря в моно" loading="lazy"></div><div><b>Потеря в моно</b>Насколько тише станет микс в моно. Держи не хуже −1,5 дБ (см. <a href="#instruments">раздел 5</a>).</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/hub-row.png" alt="Строка трека" loading="lazy"></div><div><b>Строка трека</b>Кому уступает и его Amount. Трим 0–150% — больше / меньше на этом треке, Bypass — выключить его. Двойной клик — ручки трека прямо отсюда. Красная рамка — проблема.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/hub-compact.png" alt="Компактно" loading="lazy"></div><div><b>Компактно</b>Строки в одну линию — больше треков на экране. Список прокручивается колесом.</div></div>
+  <div class="ctl wide"><div class="pic"><img src="img/ui/hub-map.png" alt="Карта микса" loading="lazy"></div><div><b>Карта микса</b>Строка — трек, клетка — полоса частот. Ярче — больше освобождается; красная рамка — не хватает. Слева «−12 дБ» — сколько трек отдаёт сейчас, справа — от кого.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/hub-tabs.png" alt="Вкладки" loading="lazy"></div><div><b>Вкладки</b>Карта микса; Матрица — кто кому уступает (все треки); Стерео — где что стоит.</div></div>
+  <div class="ctl"><div class="pic"><img src="img/ui/hub-issue.png" alt="Диагноз" loading="lazy"></div><div><b>Диагноз</b>Подсказка держится, пока есть проблема, и пропадает, когда стало нормально. Клик — место на карте.</div></div>
+</div>
+<div class="note"><p>Если подсказка пишет «давить сильнее не стоит» — трек уже отдаёт много. Не увеличивай Amount:
+лучше разведи инструменты вручную (каждому — своя частота) или реши, кто главный в этом диапазоне.</p></div>
+</section>
+
+<section id="instruments">
+<h2>5. Стерео и настройки по инструментам</h2>
+<p><b>Главное правило стерео:</b> то, что держит микс в центре — бочка, бас, ведущий вокал, малый, соло, — должно
+оставаться в центре: им <b>Space Amount 0% или совсем немного</b>. Широко можно разводить то, что создаёт фон:
+пэды, бэки, клавиши. Тогда стереобаза не расползается, а микс одинаково хорошо звучит в стерео и в моно.</p>
+<div class="table-wrap"><table class="data">
+  <tr><th>Инструмент (уступает)</th><th>Amount</th><th>Space Amount</th><th>Режим</th><th>Sharp</th><th>Ещё</th></tr>
+  <tr><td>Бочка, бас, 808, саб</td><td>30–50%</td><td class="red">0% — низ строго в моно</td><td>—</td><td>0%</td><td>Скорость ближе к Duck; Bass Mono 150–200 Гц</td></tr>
+  <tr><td>Ведущий вокал</td><td colspan="2">обычно сам референс; если уступает — Amount 20–40%, <b>Space 0–20%</b>: голос в центре</td><td>Spread</td><td>0–40%</td><td>Rider</td></tr>
+  <tr><td>Малый, хэт, перкуссия</td><td>30–50%</td><td><b>0–40%</b> — атака остаётся чёткой и на месте</td><td>Spread (не Decorrelate)</td><td>0%</td><td>Duck</td></tr>
+  <tr><td>Бэк-вокал</td><td>50–70%</td><td>80–120% — бэки по бокам, ведущий в центре</td><td>Spread</td><td>0%</td><td>Rider</td></tr>
+  <tr><td>Одна гитара / клавиши в центре</td><td>60–80%</td><td>100–150%</td><td>Spread или Pan Away</td><td>0–40%</td><td>—</td></tr>
+  <tr><td>Двойные гитары (уже L / R)</td><td>50–70%</td><td><b>30–60%</b> — они уже широкие, больше даст «кашу» и провал в моно</td><td>Spread</td><td>0%</td><td>Rider</td></tr>
+  <tr><td>Стерео-пианино, клавиши</td><td>50–70%</td><td>60–100%</td><td>Spread</td><td>0%</td><td>—</td></tr>
+  <tr><td>Пэды, струнные, подложки</td><td>60–90%</td><td>120–200% — широкий фон, чистый центр</td><td>Spread; моно-синт — Decorrelate</td><td>0%</td><td>Rider</td></tr>
+  <tr><td>Синт-лид, соло</td><td colspan="2">обычно сам референс; если уступает — <b>Space 0–50%</b>, соло держим в центре</td><td>Spread</td><td>0–40%</td><td>—</td></tr>
+</table></div>
+<div class="note warn">
+  <p><b>Проверяй моно.</b> Смотри «Потеря в моно» на Hub. Если хуже −1,5 дБ — убавь Space Amount на самых широких треках
+  (или Space Amount на Hub), либо поставь Mono Safety 3 дБ.</p>
+  <p><b>Decorrelate</b> — только для фона (пэды, моно-синты). На ударных, басе и вокале он размывает атаку и центр.</p>
+  <p><b>Резкий резонанс</b> (гитара свистит на вокале, синт звенит) — Sharp 60–80% на этом треке: узкий вырез точно в месте конфликта.</p>
+</div>
+</section>
+
+<section id="faq">
+<h2>6. Частые вопросы</h2>
+<div class="table-wrap"><table class="data">
+  <tr><td>«Hub не найден»</td><td>Hub не стоит на мастере, или Track и Hub из разных сборок. Без Hub треки работают как обычно.</td></tr>
+  <tr><td>Нет имени трека</td><td>Кликни по имени и впиши своё. В Expert внизу справа видно, что передала DAW.</td></tr>
+  <tr><td>Задержка</td><td>30 мс упреждения — трек уступает заранее, до атаки референса. DAW компенсирует её сама.</td></tr>
+  <tr><td>Нагрузка</td><td>~1–3% одного ядра на трек при 48 кГц. Работает на 44,1–192 кГц.</td></tr>
+  <tr><td>Звук после обновления</td><td>При Sharp 0% обработка совпадает с прежними версиями до бита — это проверяет автотест.</td></tr>
+</table></div>
+</section>
+    </div>
+  </div>
+</main>
+
+<!-- @footer -->
+</body>
+</html>

@@ -1,0 +1,49 @@
+name: site
+
+# Builds the website from site/ and docs/ on every push that touches them;
+# deploys it to GitHub Pages from the default branch (or by hand).
+
+on:
+  push:
+    paths:
+      - "site/**"
+      - "docs/screenshots/**"
+      - "docs/manual/img/**"
+      - "docs/FreqFreaks-manual-ru.pdf"
+      - "CMakeLists.txt"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check links
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          python3 site/build.py _site --base-url "https://${owner}.github.io/${repo}/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref_name == github.event.repository.default_branch || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

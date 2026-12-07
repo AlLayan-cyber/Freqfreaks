@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Планы FreqFreaks — что сделано и что дальше</title>
+<meta name="description" content="Дорожная карта FreqFreaks: что уже работает, что проверяется сейчас и какие возможности появятся дальше.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- @header -->
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="kicker">Планы</div>
+      <h1>Что сделано и что дальше</h1>
+      <p>FreqFreaks развивается открыто: каждое изменение звука сначала проходит лабораторию качества — замеры «до и после», а сохранённые проекты не должны ломаться никогда.</p>
+    </div>
+  </div>
+  <section style="padding-top:20px">
+    <div class="wrap" style="max-width:860px">
+      <ol class="timeline">
+        <li class="done">
+          <h3>Этапы 0 и 1 — основа <span class="state space">готово</span></h3>
+          <ul>
+            <li>Связь экземпляров через общую память — без сайдчейна, в том числе между процессами.</li>
+            <li>Модель слышимой маскировки, бюджет освобождения, Space с сохранением энергии и EQ на неподвижных полосах.</li>
+            <li>Sharp с узким режимом, прослушка Delta и референса, компенсация громкости, Lookahead 30 мс.</li>
+            <li>Hub: общие ручки, A/B, потеря в моно, карта маскировки, матрица, стерео-карта и диагноз.</li>
+            <li>Имя и цвет трека из DAW, включая Studio One.</li>
+          </ul>
+        </li>
+        <li class="done">
+          <h3>Аудит DSP и лаборатория качества <span class="state space">готово</span></h3>
+          <ul>
+            <li>Технический аудит с измерениями и лаборатория из 9 разделов в CI на Windows, macOS и Linux.</li>
+            <li>Управление на каждом кадре анализа независимо от буфера; NaN/Inf во входе больше не портят выход.</li>
+            <li>Режимы <code>stems</code> и <code>compare</code> — прогон своих стемов через лабораторию.</li>
+          </ul>
+        </li>
+        <li class="now">
+          <h3>Надёжность и совместимость <span class="state eq">сейчас</span></h3>
+          <ul>
+            <li>Проверка в Ableton, Logic (AU), Reaper и Bitwig: задержка, обход, имя трека, сохранение проекта.</li>
+            <li>Прогон лаборатории на реальных стемах и прослушивание.</li>
+            <li>Анализ референса с метками времени — реакция не зависит от буфера и порядка дорожек.</li>
+            <li>Без пиков нагрузки на 192 кГц и малом буфере.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Улучшение ядра <span class="state dim">дальше</span></h3>
+          <ul>
+            <li>Ограничитель корреляции в Space — меньше фазовости, лучше моно.</li>
+            <li>Калибровка модели громкости — честнее Auto и A/B.</li>
+            <li>Временная маскировка — меньше «дыхания» на ударных; плоский декоррелятор для наушников.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Этап 2 — новые возможности DSP <span class="state dim">дальше</span></h3>
+          <ul>
+            <li>Режимы Harmonic и HQ, защита атак и формант.</li>
+            <li>Fair share — совместное распределение между треками через Hub.</li>
+            <li>Learn по всей песне, многоразрешающий анализ в басу.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Этап 3 — помощник и форматы <span class="state dim">позже</span></h3>
+          <ul>
+            <li>Помощник в Hub: предложения настроек по диагнозу с объяснением — решение остаётся за вами.</li>
+            <li>Распознавание инструментов.</li>
+            <li>Форматы CLAP и AAX.</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="note">
+        <p>Подробный план с критериями проверки — в <a href="https://github.com/AlLayan-cyber/Freqfreaks/blob/HEAD/docs/research/05-roadmap.md">docs/research/05-roadmap.md</a>.
+          Хотите помочь — пришлите стемы для лаборатории или отчёт о работе в своей DAW через <a href="https://github.com/AlLayan-cyber/Freqfreaks/issues">Issues</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- @footer -->
+</body>
+</html>
