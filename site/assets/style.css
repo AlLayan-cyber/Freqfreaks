@@ -301,3 +301,10 @@ table.data td:first-child { font-weight: 650; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 .no-js .reveal { opacity: 1; transform: none; }
 .toc a.btn { display: inline-flex; margin-left: 0; padding: 8px 14px; border: 1px solid var(--border-2); color: var(--text); }
+
+/* copy button on commands */
+pre { position: relative; padding-right: 120px; }
+pre .copy { position: absolute; top: 8px; right: 8px; font: 650 .78rem var(--font); color: var(--dim); background: var(--raised); border: 1px solid var(--border-2); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+pre .copy:hover { color: var(--text); border-color: var(--dim); }
+pre .copy.ok { color: var(--space); border-color: rgba(61, 214, 198, .5); }
+.os .hint { display: block; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(245, 165, 36, .08); border: 1px solid rgba(245, 165, 36, .3); color: var(--dim); font-size: .86rem; }

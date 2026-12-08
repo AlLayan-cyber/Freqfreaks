@@ -80,6 +80,41 @@
     list.selectTab = function (id) { var t = tabs.filter(function (x) { return x.dataset.os === id; })[0]; if (t) select(t); };
   });
 
+  // Links that open a tab, e.g. "how to unblock on macOS" → the macOS install tab.
+  $$("[data-tab]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var list = $("[role=tablist]");
+      if (list && list.selectTab) list.selectTab(a.dataset.tab);
+    });
+  });
+
+  /* ---------- copy buttons on commands ---------- */
+  $$("pre").forEach(function (pre) {
+    var code = $("code", pre) || pre;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy";
+    btn.textContent = "Копировать";
+    btn.setAttribute("aria-label", "Скопировать команды");
+    pre.appendChild(btn);
+    function done(ok) {
+      btn.textContent = ok ? "Скопировано" : "Выделено — нажми Ctrl+C";
+      btn.classList.toggle("ok", ok);
+      setTimeout(function () { btn.textContent = "Копировать"; btn.classList.remove("ok"); }, 2000);
+    }
+    function selectText() {
+      var r = document.createRange(); r.selectNodeContents(code);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      done(false);
+    }
+    btn.addEventListener("click", function () {
+      var text = code.textContent.replace(/\s+$/, "") + "\n";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, selectText);
+      } else selectText();
+    });
+  });
+
   /* ---------- guide: highlight the section in view ---------- */
   var tocLinks = $$(".toc a[href^='#']");
   if (tocLinks.length && "IntersectionObserver" in window) {
@@ -152,9 +187,9 @@
         var none = err && err.message === "404";
         if (none) osCards.forEach(function (c) { var b = $("a.btn-primary", c); b.setAttribute("aria-disabled", "true"); $(".meta", c).textContent = "Скоро"; });
         status.innerHTML = '<span class="pulse wait"></span>' + (none
-          ? "Первый релиз ещё не опубликован. "
-          : "Не удалось получить релиз с GitHub. Ссылки ниже ведут на последний релиз; ") +
-          'свежие тестовые сборки — в <a href="https://github.com/' + REPO + '/actions/workflows/build.yml">GitHub Actions</a> (нужен вход в GitHub).';
+          ? "Первый релиз ещё не опубликован. Свежие"
+          : "Не удалось получить релиз с GitHub. Ссылки ниже ведут на последний релиз; свежие") +
+          ' тестовые сборки — в <a href="https://github.com/' + REPO + '/actions/workflows/build.yml">GitHub Actions</a> (нужен вход в GitHub).';
       });
   }
 
