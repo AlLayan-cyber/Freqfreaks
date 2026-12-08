@@ -1,0 +1,140 @@
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="kicker">{{g.k}} · {{foot.version}} {{@version}}</div>
+      <h1>{{g.h1}}</h1>
+      <p>{{g.lead}}</p>
+    </div>
+  </div>
+  <div class="wrap doc">
+    <aside class="toc" aria-label="{{g.toc}}">
+      <p>{{g.toc}}</p>
+      <ol>
+        <li><a href="#install">1. {{g.s1}}</a></li>
+        <li><a href="#start">2. {{g.s2}}</a></li>
+        <li><a href="#track">3. FreqFreaks Track</a></li>
+        <li><a href="#hub">4. FreqFreaks Hub</a></li>
+        <li><a href="#instruments">5. {{g.s5_short}}</a></li>
+        <li><a href="#faq">6. {{g.s6}}</a></li>
+      </ol>
+      <a class="btn btn-ghost btn-sm dl" href="{{@root}}files/FreqFreaks-manual-ru.pdf">{{g.pdf}}</a>
+    </aside>
+    <div>
+<section id="install">
+<h2>1. {{g.s1}}</h2>
+<p>{{g.install_p}}</p>
+<div class="note warn"><p>{{g.install_warn}}</p></div>
+</section>
+
+<section id="start">
+<h2>2. {{g.s2}}</h2>
+<ol>
+  <li>{{g.qs1}}</li>
+  <li>{{g.qs2}}</li>
+  <li>{{g.qs3}}</li>
+  <li>{{g.qs4}}</li>
+  <li>{{g.qs5}}</li>
+</ol>
+</section>
+
+<section id="track">
+<h2>3. {{g.s3}}</h2>
+<a class="shot" href="{{@root}}img/screens/track.png" data-zoom><img src="{{@root}}img/screens/track.png" alt="{{g.track_alt}}" loading="lazy"></a>
+<p class="dim" style="font-size:.9rem;margin-top:10px">{{g.track_cap}}</p>
+
+<h3>{{g.top}}</h3>
+<div class="ctl-grid">
+[[ctl track-name name]]
+[[ctl track-colour colour]]
+[[ctl track-listen listen]]
+[[ctl track-reference reference]]
+[[ctl track-ab ab]]
+[[ctl track-levels levels]]
+</div>
+
+<h3>{{g.main}}</h3>
+<div class="ctl-grid">
+[[ctl track-amount amount]]
+[[ctl track-spaceamount spaceamount]]
+[[ctl track-link link]]
+[[ctl track-speed speed]]
+[[ctl track-attackrelease attackrelease]]
+[[ctl track-sharp sharp]]
+[[ctl track-spacemode spacemode]]
+[[ctl track-panside panside]]
+[[ctl track-output output]]
+[[ctl track-spacecomp spacecomp]]
+[[ctl track-auto auto]]
+</div>
+
+<h3>{{g.graphs}}</h3>
+<div class="ctl-grid">
+[[ctlw track-spectrum spectrum]]
+[[ctlw track-budget budget]]
+</div>
+
+<h3>Expert</h3>
+<div class="ctl-grid">
+[[ctl track-range range]]
+[[ctl track-depth depth]]
+[[ctl track-bassmono bassmono]]
+[[ctl track-monosafety monosafety]]
+[[ctl track-sensitivity sensitivity]]
+</div>
+<p>{{g.window_size}}</p>
+</section>
+
+<section id="hub">
+<h2>4. {{g.s4}}</h2>
+<a class="shot" href="{{@root}}img/screens/hub-map.png" data-zoom><img src="{{@root}}img/screens/hub-map.png" alt="{{g.hub_alt}}" loading="lazy"></a>
+<p class="dim" style="font-size:.9rem;margin-top:10px">{{g.hub_cap}}</p>
+<div class="ctl-grid">
+[[ctl hub-total htotal]]
+[[ctl hub-space hspace]]
+[[ctl hub-bypass hbypass]]
+[[ctl hub-mono hmono]]
+[[ctl hub-row hrow]]
+[[ctl hub-compact hcompact]]
+[[ctlw hub-map hmap]]
+[[ctl hub-tabs htabs]]
+[[ctl hub-issue hissue]]
+</div>
+<div class="note"><p>{{g.hub_tip}}</p></div>
+</section>
+
+<section id="instruments">
+<h2>5. {{g.s5}}</h2>
+<p>{{g.stereo_rule}}</p>
+<div class="table-wrap"><table class="data">
+  <tr><th>{{g.th_inst}}</th><th>Amount</th><th>Space Amount</th><th>{{g.th_mode}}</th><th>Sharp</th><th>{{g.th_more}}</th></tr>
+  <tr><td>{{g.i_bass}}</td><td>30–50%</td><td class="red">{{g.i_bass_sp}}</td><td>—</td><td>0%</td><td>{{g.i_bass_more}}</td></tr>
+  <tr><td>{{g.i_vox}}</td><td colspan="2">{{g.i_vox_am}}</td><td>Spread</td><td>0–40%</td><td>Rider</td></tr>
+  <tr><td>{{g.i_snare}}</td><td>30–50%</td><td>{{g.i_snare_sp}}</td><td>{{g.i_snare_mode}}</td><td>0%</td><td>Duck</td></tr>
+  <tr><td>{{g.i_bvox}}</td><td>50–70%</td><td>{{g.i_bvox_sp}}</td><td>Spread</td><td>0%</td><td>Rider</td></tr>
+  <tr><td>{{g.i_gtr}}</td><td>60–80%</td><td>100–150%</td><td>{{g.i_gtr_mode}}</td><td>0–40%</td><td>—</td></tr>
+  <tr><td>{{g.i_dbl}}</td><td>50–70%</td><td>{{g.i_dbl_sp}}</td><td>Spread</td><td>0%</td><td>Rider</td></tr>
+  <tr><td>{{g.i_keys}}</td><td>50–70%</td><td>60–100%</td><td>Spread</td><td>0%</td><td>—</td></tr>
+  <tr><td>{{g.i_pads}}</td><td>60–90%</td><td>{{g.i_pads_sp}}</td><td>{{g.i_pads_mode}}</td><td>0%</td><td>Rider</td></tr>
+  <tr><td>{{g.i_lead}}</td><td colspan="2">{{g.i_lead_am}}</td><td>Spread</td><td>0–40%</td><td>—</td></tr>
+</table></div>
+<div class="note warn">
+  <p>{{g.w_mono}}</p>
+  <p>{{g.w_decor}}</p>
+  <p>{{g.w_res}}</p>
+</div>
+</section>
+
+<section id="faq">
+<h2>6. {{g.s6}}</h2>
+<div class="table-wrap"><table class="data">
+  <tr><td>{{g.f1_q}}</td><td>{{g.f1_a}}</td></tr>
+  <tr><td>{{g.f2_q}}</td><td>{{g.f2_a}}</td></tr>
+  <tr><td>{{g.f3_q}}</td><td>{{g.f3_a}}</td></tr>
+  <tr><td>{{g.f4_q}}</td><td>{{g.f4_a}}</td></tr>
+  <tr><td>{{g.f5_q}}</td><td>{{g.f5_a}}</td></tr>
+</table></div>
+<p class="dim">{{g.more_faq}}</p>
+</section>
+    </div>
+  </div>
+</main>

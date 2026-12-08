@@ -1,0 +1,821 @@
+## FreqFreaks website — Spanish. Keys and format: see ru.txt.
+## The plug-in's interface is in Russian, so UI labels keep the Russian original in «» after the translation.
+
+@lang.name
+Español
+@lang.suggest
+Este sitio está disponible en español.
+@lang.switch
+Cambiar
+@lang.stay
+Quedarme aquí
+
+@meta.index.title
+FreqFreaks — plugins que liberan frecuencias en tu mezcla
+@meta.index.desc
+FreqFreaks Track y Hub son plugins VST3/AU/LV2 gratuitos y de código abierto. Una pista deja sitio a la voz o al bombo por sí sola: sin sidechain, con apertura estéreo y un EQ suave.
+@meta.download.title
+Descargar FreqFreaks — Windows, macOS, Linux
+@meta.download.desc
+Descarga gratis los plugins FreqFreaks Track y Hub: VST3, AU, LV2 y Standalone para Windows, macOS y Linux. Se instalan en un minuto.
+@meta.guide.title
+Guía de FreqFreaks — cada control de Track y Hub
+@meta.guide.desc
+Guía breve de FreqFreaks: inicio rápido, todos los controles de Track y Hub y ajustes de Space Amount para bajo, voces, guitarras y pads.
+@meta.roadmap.title
+Planes de FreqFreaks — lo hecho y lo que viene
+@meta.roadmap.desc
+La hoja de ruta de FreqFreaks: qué funciona ya, qué se está probando ahora y qué funciones llegarán después.
+@meta.faq.title
+Preguntas y respuestas — FreqFreaks
+@meta.faq.desc
+Preguntas frecuentes sobre FreqFreaks: Hub no encontrado, latencia, consumo de CPU, mono, compatibilidad con DAW, licencia.
+@meta.404.title
+Página no encontrada — FreqFreaks
+@meta.404.desc
+Esta página no existe en el sitio de FreqFreaks.
+
+@nav.skip
+Ir al contenido
+@nav.home_aria
+FreqFreaks — inicio
+@nav.menu
+Menú
+@nav.aria
+Secciones
+@nav.features
+Funciones
+@nav.guide
+Guía
+@nav.roadmap
+Planes
+@nav.faq
+Preguntas
+@nav.download
+Descargar
+@nav.language
+Idioma
+
+@foot.about
+FreqFreaks son plugins gratuitos y de código abierto que liberan frecuencias entre los instrumentos de una mezcla.
+@foot.plugins
+Plugins
+@foot.help
+Ayuda
+@foot.install
+Instalación
+@foot.faq
+Preguntas y respuestas
+@foot.issue
+Informar de un problema
+@foot.code
+Código
+@foot.source
+Código fuente en GitHub
+@foot.research
+Auditoría y laboratorio
+@foot.license
+Licencia GPLv3
+@foot.fine
+GNU GPL v3 o posterior, sin garantía.
+@foot.version
+Versión
+@foot.juce
+hecho con JUCE 8
+
+@home.eyebrow
+Gratis · código abierto
+@home.h1
+Cada instrumento tiene <span>su sitio</span> en la mezcla
+@home.lead
+FreqFreaks libera frecuencias por sí solo: la guitarra deja sitio a la voz, el bajo al bombo. Sin sidechain ni ruteo: las copias del plugin se encuentran entre sí y recortan solo donde un sonido enmascara de verdad a otro.
+@home.cta_download
+Descargar gratis
+@home.cta_guide
+Cómo usarlo
+@home.chips_aria
+Formatos y sistemas
+@home.demo_aria
+Demostración: el espectro de una guitarra deja sitio a la voz
+@home.demo_track
+Guitarra
+@home.demo_yields
+cede ante
+@home.demo_ref
+Voz
+@home.demo_ab
+Comparación
+@home.demo_canvas
+Espectro animado: el relleno es la guitarra antes del proceso, la línea blanca después, la línea discontinua la voz; arriba, cuánto liberan Space y EQ
+@home.lg_before
+pista antes
+@home.lg_after
+después
+@home.lg_ref
+referencia
+@home.lg_miss
+no alcanzó
+@home.why_k
+Por qué
+@home.why_h
+No es un agujero en el EQ, es sitio para lo importante
+@home.why_p
+Un EQ dinámico corriente recorta toda la banda y siempre igual. FreqFreaks escucha dónde la referencia se ahoga de verdad dentro de la pista y libera exactamente lo necesario: primero abriendo el sonido en estéreo y solo el resto con EQ.
+@home.why1_h
+Sin sidechain
+@home.why1_p
+Las copias del plugin se conectan por memoria compartida, en un mismo proceso y entre procesos. La referencia se elige de una lista; no hace falta ruteo.
+@home.why2_h
+Space en lugar de recortes
+@home.why2_p
+Las bandas que estorban salen del centro hacia los lados conservando la energía (±0,1 dB). Bass Mono y Mono Safety protegen los graves y la compatibilidad mono.
+@home.why3_h
+Solo donde enmascara
+@home.why3_p
+Un modelo de enmascaramiento audible decide dónde y cuánto liberar. Bandas suaves y solapadas en frecuencias fijas: sin sonido «bajo el agua».
+@home.pl_k
+Dos plugins
+@home.pl_h
+Track en las pistas, Hub en el máster
+@home.pl_p
+Cada uno funciona por su cuenta; juntos ven toda la mezcla como un todo.
+@home.tr_h
+Va en cada pista
+@home.tr_1
+<b>Amount y Space Amount</b>: cuánto liberar y qué parte hacer con apertura estéreo; con <b>Link</b>, el EQ completa el resto.
+@home.tr_2
+<b>Rider ↔ Duck</b>: desde un «riding» suave por frases hasta un ducking rápido nota a nota.
+@home.tr_3
+<b>Sharp</b>: desde bandas anchas y suaves hasta campanas estrechas justo sobre el conflicto (contra resonancias).
+@home.tr_4
+<b>Escucha Delta</b>: oyes solo lo que se ha quitado; también «referencia» y «pista + referencia».
+@home.tr_5
+<b>Lookahead de 30 ms</b>: la pista cede antes del ataque de la referencia; el DAW compensa la latencia por sí mismo.
+@home.tr_6
+El nombre y el color de la pista vienen del DAW, también de Studio One.
+@home.tr_more
+Todos los controles de Track
+@home.tr_alt
+Ventana de FreqFreaks Track: espectro, curva de atenuación y los controles Amount, Space Amount y Sharp
+@home.hb_h
+Uno en el máster: la vista de toda la mezcla
+@home.hb_1
+<b>Total Amount y Space Amount</b> para toda la mezcla, <b>Bypass</b> general y comparación <b>A/B</b>.
+@home.hb_2
+<b>Mapa de enmascaramiento</b>: quién cede ante quién, dónde, y dónde falta sitio.
+@home.hb_3
+Una <b>matriz</b> de quién cede ante quién y un <b>mapa estéreo</b>.
+@home.hb_4
+<b>Pérdida en mono</b>: ves al instante si la imagen estéreo se ha abierto demasiado.
+@home.hb_5
+<b>Diagnóstico</b> por reglas: la indicación se mantiene mientras dura el problema y un clic lleva al punto del mapa.
+@home.hb_6
+Doble clic en una pista: sus controles directamente desde el Hub.
+@home.hb_more
+Más sobre Hub
+@home.hb_alt
+Ventana de FreqFreaks Hub: lista de pistas, mapa de enmascaramiento e indicaciones
+@home.how_k
+Inicio rápido
+@home.how_h
+Cuatro pasos hacia una mezcla limpia
+@home.st1_h
+Inserta Track
+@home.st1_p
+en las pistas que deben ceder (guitarras, pads, bajo) y en las referencias (voz, bombo).
+@home.st2_h
+Elige ante quién ceder
+@home.st2_p
+En la guitarra, elige la voz en el campo «Cede ante»: listo, sin sidechain.
+@home.st3_h
+Gira Amount
+@home.st3_p
+Empieza con 50–70%. Space Amount según la <a href="guide.html#instruments">tabla por instrumentos</a>. Compara A/B.
+@home.st4_h
+Hub en el máster
+@home.st4_p
+Opcional: controles generales, mapa de conflictos y pérdida en mono de toda la mezcla.
+@home.ft_k
+Funciones
+@home.ft_h
+Todo lo que ya funciona
+@home.f1_h
+Curva de atenuación sobre el espectro
+@home.f1_p
+La respuesta exacta de <span class="space">Space</span> y <span class="eq">EQ</span> sobre el espectro; un <span class="red">borde rojo</span> donde no hubo sitio suficiente.
+@home.f2_h
+Presupuesto de liberación
+@home.f2_p
+Una barra por banda: cuánto hizo Space, cuánto el EQ y cuánto queda. Con Space Amount al 100% decide el plugin.
+@home.f3_h
+Compensación de volumen
+@home.f3_p
+Space comp mantiene el volumen estable al abrir, Auto devuelve lo perdido: para un A/B honesto. Output ±12 dB.
+@home.f4_h
+Modo estrecho de Sharp
+@home.f4_p
+Por encima del 50%: 96 bandas de análisis de ~1/11 de octava y hasta 8 campanas móviles (Q 4…16) que siguen al conflicto con suavidad.
+@home.f5_h
+Límites estrictos
+@home.f5_p
+Range (60 Hz – 14 kHz) y Bass Mono se arrastran con el ratón en un mini EQ. Fuera del límite el recorte no supera 0,5 dB.
+@home.f6_h
+Ligero para la CPU
+@home.f6_p
+~1–3% de un núcleo por pista. El bloque más pesado con búfer de 32 usa menos del 20% de su tiempo; una prueba automática lo vigila.
+@home.f7_h
+Tres niveles de interfaz
+@home.f7_p
+Simple muestra lo esencial, Detail añade el espectro y ataque/release, Expert muestra todos los ajustes. Una ayuda para cada control bajo el ratón.
+@home.f8_h
+Ventana de cualquier tamaño
+@home.f8_p
+60–200%: arrastra la esquina o elige «Ajustar a la pantalla». La ventana nunca se abre más grande que la pantalla y recuerda su tamaño.
+@home.f9_h
+La sesión se guarda
+@home.f9_p
+Los vínculos entre instancias, los nombres y los colores se guardan en el proyecto y sobreviven al reinicio del DAW.
+@home.gl_k
+Capturas
+@home.gl_h
+Cómo se ve
+@home.gl_p
+Las ventanas reales de los plugins, renderizadas por una prueba automática tras una breve mezcla de demostración. Clic para pantalla completa.
+@home.g1_alt
+FreqFreaks Track en modo Expert
+@home.g1
+Track en modo Expert: espectro, presupuesto, mini EQ de Range y Bass Mono.
+@home.g2_alt
+FreqFreaks Hub: mapa de la mezcla
+@home.g2
+Hub: el mapa de la mezcla, qué pista cede cuánto y dónde.
+@home.g3_alt
+FreqFreaks Hub: panel de pista
+@home.g3
+Hub: el panel de una pista con doble clic, sus controles desde el máster.
+@home.g4_alt
+La ventana Acerca de con versión y licencia
+@home.g4
+Acerca de: desarrollador, versión, licencia y enlace al código fuente.
+@home.sp_k
+Especificaciones
+@home.sp_h
+Datos técnicos
+@home.sp_plugins
+Plugins
+@home.sp_mac
+Apple Silicon e Intel
+@home.sp_sr
+Frecuencia de muestreo
+@home.sp_sr_v
+44,1–192 kHz
+@home.sp_lat
+Latencia
+@home.sp_lat_v
+30 ms de anticipación, comunicados al DAW y compensados automáticamente
+@home.sp_cpu
+Consumo
+@home.sp_cpu_v
+~1–3% de un núcleo por pista a 48 kHz
+@home.sp_lic
+Licencia
+@home.sp_lic_v
+GNU GPL v3 o posterior: gratis, con código fuente
+@home.sp_test
+Pruebas
+@home.sp_test_v
+135 comprobaciones unitarias del núcleo, una prueba de host VST3 y un laboratorio de calidad DSP en CI en tres sistemas
+@home.status
+<b>Estado, con honestidad.</b> Los plugins se comprueban con una prueba automática que carga el VST3 como lo haría un DAW, pero aún no se han probado a mano en Reaper, Ableton, Logic ni Bitwig. Por ahora la interfaz del plugin está en ruso; la <a href="guide.html">guía</a> da cada etiqueta en español con el original ruso. ¿Encontraste un problema? <a href="https://github.com/AlLayan-cyber/Freqfreaks/issues">Escríbenos</a>. Lo que viene está en <a href="roadmap.html">Planes</a>.
+@home.cta_h
+Pruébalo en tu mezcla
+@home.cta_p
+Gratis y para siempre. Descarga el archivo para tu sistema, copia los plugins en la carpeta de tu DAW y pon Track en una guitarra y en la voz.
+@home.cta_btn
+Descargar FreqFreaks
+@home.cta_src
+Código fuente
+
+@dl.k
+Descargar
+@dl.h1
+FreqFreaks para tu sistema
+@dl.lead
+Cada archivo incluye los dos plugins, Track y Hub, en todos los formatos del sistema, las aplicaciones Standalone, un manual en PDF (en ruso) y el texto de la licencia.
+@dl.checking
+Buscando la última versión…
+@dl.yours
+Tu sistema
+@dl.zip
+Descargar .zip
+@dl.win_f
+VST3 y Standalone · Windows 10 y 11, 64 bits
+@dl.mac_f
+VST3, AU (Logic, GarageBand) y Standalone · Apple Silicon e Intel
+@dl.mac_hint
+Tras instalar, ejecuta un comando en Terminal para que macOS deje cargar el plugin.
+@dl.mac_hint_link
+Cómo hacerlo
+@dl.lin_f
+VST3, LV2 y Standalone · x86-64 (Ubuntu 24.04 o posterior)
+@dl.more
+Todas las versiones están en la página de <a href="https://github.com/AlLayan-cyber/Freqfreaks/releases">versiones</a>. Las compilaciones de prueba de cada commit están en <a href="https://github.com/AlLayan-cyber/Freqfreaks/actions/workflows/build.yml">GitHub Actions</a> (requiere iniciar sesión en GitHub). El manual por separado: <a href="{{@root}}files/FreqFreaks-manual-ru.pdf" data-manual-pdf>PDF, en ruso</a>.
+@dl.in_k
+Instalación
+@dl.in_h
+Copia los plugins y vuelve a escanearlos en tu DAW
+@dl.in_p
+No hay instalador: descomprime el archivo y coloca los ficheros en la carpeta estándar de plugins.
+@dl.tabs_aria
+Sistema
+@dl.w1
+Descomprime <code>FreqFreaks-windows.zip</code>.
+@dl.w2
+Copia <code>FreqFreaks Track.vst3</code> y <code>FreqFreaks Hub.vst3</code> en <code>C:\Program Files\Common Files\VST3</code>.
+@dl.w3
+Reinicia el DAW o vuelve a escanear los plugins.
+@dl.w4
+<b>Standalone</b> (carpeta <code>Standalone</code>) se ejecuta sin instalar: útil para probar el sonido y la interfaz.
+@dl.w_note
+<b>SmartScreen</b> puede avisar de un editor desconocido en la app Standalone: «Más información» → «Ejecutar de todas formas». No afecta a los plugins VST3.
+@dl.m1
+Descomprime <code>FreqFreaks-macos.zip</code>.
+@dl.m2
+<b>VST3</b>: los dos <code>.vst3</code> → <code>/Library/Audio/Plug-Ins/VST3</code>.
+@dl.m3
+<b>AU</b> (Logic, GarageBand): los dos <code>.component</code> → <code>/Library/Audio/Plug-Ins/Components</code>.
+@dl.m4
+El plugin aún no está firmado por Apple, así que quita la cuarentena una vez en Terminal:
+@dl.m_after
+Después vuelve a escanear los plugins en tu DAW. En Logic: Ajustes → Gestor de plugins → «Restablecer y volver a analizar».
+@dl.l1
+Descomprime <code>FreqFreaks-linux.zip</code>.
+@dl.l2
+<b>VST3</b>: los dos <code>.vst3</code> → <code>~/.vst3</code> (solo para ti) o <code>/usr/lib/vst3</code> (para todos).
+@dl.l3
+<b>LV2</b> (Ardour, Carla): los dos <code>.lv2</code> → <code>~/.lv2</code> o <code>/usr/lib/lv2</code>.
+@dl.l4
+Vuelve a escanear los plugins en tu DAW.
+@dl.same_build
+<b>Track y Hub deben venir siempre de la misma compilación.</b> Si no, no se verán entre sí y el Hub mostrará «Hub no encontrado» («Hub не найден»). Si actualizas uno, actualiza los dos.
+@dl.req_h
+Requisitos
+@dl.req1
+Un DAW compatible con VST3, AU o LV2 (o Standalone sin DAW).
+@dl.req2
+Frecuencia de muestreo de 44,1–192 kHz.
+@dl.req3
+~1–3% de un núcleo de CPU por cada pista con Track.
+@dl.req4
+Latencia de 30 ms: el DAW la compensa por sí mismo.
+@dl.src_h
+Compilar desde el código fuente
+@dl.src_p
+Necesitas CMake 3.22+ y un compilador C++17. JUCE 8 se descarga automáticamente.
+@dl.src_more
+Paquetes para Linux y detalles en el <a href="https://github.com/AlLayan-cyber/Freqfreaks#сборка">README</a> (en ruso).
+@dl.next_h
+¿Instalado? Ahora, la guía
+@dl.next_p
+Qué hace cada control y cuánto Space Amount poner en bajo, voces, guitarras y pads.
+@dl.next_guide
+Abrir la guía
+@dl.next_faq
+Preguntas frecuentes
+
+@g.k
+Guía
+@g.h1
+Cómo usar FreqFreaks
+@g.lead
+Inicio rápido, una imagen y una breve descripción de cada control, y ajustes por instrumento. Por ahora la interfaz del plugin está en ruso, así que cada etiqueta aparece en español con el original ruso entre «comillas». Dentro del plugin, pasa el ratón sobre un control y su ayuda aparece en el recuadro de ayuda.
+@g.toc
+Contenido
+@g.s1
+Instalación
+@g.s2
+Inicio rápido
+@g.s3
+FreqFreaks Track: cada control
+@g.s4
+FreqFreaks Hub: en el máster
+@g.s5
+Estéreo y ajustes por instrumento
+@g.s5_short
+Estéreo e instrumentos
+@g.s6
+Preguntas frecuentes
+@g.pdf
+Descargar PDF (en ruso)
+@g.install_p
+Descarga el archivo para tu sistema en la página <a href="download.html">Descargar</a> y copia los plugins en la carpeta de tu DAW; allí mismo, en <a href="download.html#install">Instalación</a>, tienes las instrucciones paso a paso para Windows, macOS y Linux.
+@g.install_warn
+<b>Track y Hub deben venir de la misma compilación;</b> si no, no se ven entre sí («Hub no encontrado», «Hub не найден»).
+@g.qs1
+Pon <b>FreqFreaks Track</b> en una guitarra y en la voz.
+@g.qs2
+En la guitarra, elige la voz en el campo <b>Cede ante</b> («Уступает»): la guitarra empieza a dejar sitio donde estorba a la voz.
+@g.qs3
+Gira <b>Amount</b> (cuánto liberar) y compara con los botones <b>A / B</b>.
+@g.qs4
+Elige <b>Space Amount</b> según la tabla «Estéreo por instrumento» (<a href="#instruments">sección 5</a>).
+@g.qs5
+Si quieres, pon <b>FreqFreaks Hub</b> en el máster para ver y ajustar toda la mezcla.
+@g.track_alt
+Ventana de FreqFreaks Track
+@g.track_cap
+La ventana de Track en modo Expert. Pasa el ratón sobre cualquier control: su descripción aparece abajo a la derecha, en el recuadro de ayuda («Подсказка»).
+@g.top
+Fila superior
+@g.main
+Controles principales
+@g.graphs
+Gráficos
+@g.c.name.t
+Nombre de la pista
+@g.c.name.d
+Viene del DAW y cambia al renombrar. Clic para poner el tuyo; bórralo para volver al del DAW.
+@g.c.colour.t
+Color de la pista («Цвет трека»)
+@g.c.colour.d
+Del DAW. Clic para elegir el tuyo. Con este color se ve la pista en las demás instancias y en el Hub.
+@g.c.listen.t
+Escucha
+@g.c.listen.d
+Clic: <b>Delta</b>, oyes solo lo que se ha quitado. Clic derecho: Δ EQ, Δ Space, entrada, <b>referencia</b>, <b>pista + referencia</b>. ¡Desactívalo antes de exportar!
+@g.c.reference.t
+Cede ante («Уступает»)
+@g.c.reference.d
+La pista a la que dejar sitio. «нет» (ninguna): esta pista no cede ante nadie (es una referencia).
+@g.c.ab.t
+A / B
+@g.c.ab.d
+A: sin proceso (con la misma latencia); B: con proceso. Compara a menudo.
+@g.c.levels.t
+Simple / Detail / Expert
+@g.c.levels.d
+Cuánto mostrar: lo esencial → espectro, Ataque/Release, Sharp → todos los ajustes.
+@g.c.amount.t
+Amount
+@g.c.amount.d
+Cuánto sitio liberar. Empieza con 50–70% (por defecto 70%). Doble clic: 70%.
+@g.c.spaceamount.t
+Space Amount: estéreo
+@g.c.spaceamount.d
+Qué parte de la liberación hacer abriendo hacia los lados en lugar de con EQ. 100%: decide el plugin, <b>0%: el estéreo no se toca, solo EQ</b>, más de 100%: más ancho. Cuánto poner: <a href="#instruments">sección 5</a>.
+@g.c.link.t
+Link
+@g.c.link.d
+El EQ completa lo que Space no alcanzó. Déjalo activado; desactivado, los módulos trabajan por separado.
+@g.c.speed.t
+Velocidad («Скорость»)
+@g.c.speed.d
+Rider: suave, por frases (voces, pads). Duck: rápido, nota a nota (bombo, bajo).
+@g.c.attackrelease.t
+Ataque / Release
+@g.c.attackrelease.d
+El anillo sobre el espectro: dentro Release, el borde Attack. «авто» (auto): siguen a la Velocidad. Arrástralos para hacerlos manuales; doble clic para volver a auto.
+@g.c.sharp.t
+Sharp
+@g.c.sharp.d
+Anchura de los recortes. <b>0%: suave, como se diseñó</b>. Hasta 50%: más estrecho. Por encima de 50%: recortes estrechos justo sobre el conflicto (contra resonancias). Cuanto más, más agudo.
+@g.c.spacemode.t
+Modo Space («Режим Space»)
+@g.c.spacemode.d
+Spread: hacia ambos lados (por defecto). Pan Away: desplaza hacia un lado. Decorrelate: ensancha una fuente mono. No para batería ni bajo.
+@g.c.panside.t
+Lado de Pan Away («Сторона для Pan Away»)
+@g.c.panside.d
+Auto: elige el plugin; L / R: hacia dónde desplazar. Envía instrumentos parecidos a lados opuestos.
+@g.c.output.t
+Output
+@g.c.output.d
+Volumen manual ±12 dB. A la derecha se ve cuánto añadió la compensación automática.
+@g.c.spacecomp.t
+Space comp
+@g.c.spacecomp.d
+Mantiene el volumen estable cuando giras Space Amount (lo ancho suena más fuerte). Normalmente activado.
+@g.c.auto.t
+Auto
+@g.c.auto.d
+Devuelve el volumen que la pista perdió al liberar (hasta +6 dB). Para un A/B honesto.
+@g.c.spectrum.t
+Espectro («Спектр»)
+@g.c.spectrum.d
+Relleno: la pista antes; línea: después; discontinua: la referencia (en el color de su pista). Arriba, la curva de atenuación: <span class="space">turquesa</span> Space, <span class="eq">ámbar</span> EQ, <span class="red">borde rojo</span> donde no hubo sitio.
+@g.c.budget.t
+Presupuesto de liberación («Бюджет освобождения»)
+@g.c.budget.d
+Una barra por banda de frecuencia: cuánto hizo Space, cuánto el EQ y cuánto faltó. A la derecha, el total.
+@g.c.range.t
+Range
+@g.c.range.d
+Arrastra los bordes ámbar: el plugin solo trabaja entre ellos (60 Hz – 14 kHz). Rueda: ajuste fino; doble clic: valor por defecto.
+@g.c.depth.t
+Depth
+@g.c.depth.d
+El recorte de EQ más profundo (6 dB). Más es más fuerte, pero con riesgo de «agujeros» en el sonido.
+@g.c.bassmono.t
+Bass Mono
+@g.c.bassmono.d
+Por debajo del borde turquesa no se toca el estéreo: los graves quedan en mono (150 Hz; normalmente 120–200). Se atenúa si Space Amount está al 0%.
+@g.c.monosafety.t
+Mono Safety
+@g.c.monosafety.d
+Cuánto puede sacar Space del centro: lo máximo que la pista perderá en mono. 3 dB: prudente; 6 dB: por defecto.
+@g.c.sensitivity.t
+Sensibilidad («Чувствительность»)
+@g.c.sensitivity.d
+Cuánto debe solaparse la referencia para que la pista empiece a ceder. Más alto: cede más a menudo.
+@g.window_size
+Tamaño de la ventana: arrastra la esquina inferior derecha (60–200%) o haz clic en el logotipo → menú de tamaños y Acerca de.
+@g.hub_alt
+Ventana de FreqFreaks Hub
+@g.hub_cap
+A la izquierda, las pistas que ceden; en el centro, el mapa de enmascaramiento; a la derecha, las indicaciones. Las pistas de referencia solo aparecen en la pestaña Matriz («Матрица»).
+@g.c.htotal.t
+Total Amount
+@g.c.htotal.d
+Multiplica Amount en todas las pistas a la vez: más o menos liberación en toda la mezcla.
+@g.c.hspace.t
+Space Amount
+@g.c.hspace.d
+Lo mismo para la parte estéreo. 0%: toda la mezcla sin apertura, solo EQ.
+@g.c.hbypass.t
+Bypass · A / B
+@g.c.hbypass.d
+Bypass: desactiva FreqFreaks en todas partes. A / B: toda la mezcla antes y después.
+@g.c.hmono.t
+Pérdida en mono («Потеря в моно»)
+@g.c.hmono.d
+Cuánto baja el volumen de la mezcla en mono. Mantenlo no peor que −1,5 dB (ver <a href="#instruments">sección 5</a>).
+@g.c.hrow.t
+Fila de pista
+@g.c.hrow.d
+Ante quién cede y su Amount. Trim 0–150%: más o menos en esta pista; Bypass: desactivarla. Doble clic: los controles de la pista desde aquí. Un marco rojo indica un problema.
+@g.c.hcompact.t
+Compacto («Компактно»)
+@g.c.hcompact.d
+Una línea por fila: más pistas en pantalla. La lista se desplaza con la rueda.
+@g.c.hmap.t
+Mapa de la mezcla («Карта микса»)
+@g.c.hmap.d
+Una fila es una pista, una celda es una banda de frecuencia. Más brillante: se libera más; marco rojo: no alcanza. A la izquierda, «−12 dB» es cuánto cede la pista ahora; a la derecha, ante quién.
+@g.c.htabs.t
+Pestañas
+@g.c.htabs.d
+Mapa de la mezcla («Карта микса»); Matriz («Матрица»): quién cede ante quién (todas las pistas); Estéreo («Стерео»): qué está dónde.
+@g.c.hissue.t
+Diagnóstico («Диагноз»)
+@g.c.hissue.d
+La indicación se mantiene mientras hay un problema y desaparece cuando todo va bien. Clic para ver el punto en el mapa.
+@g.hub_tip
+Si una indicación dice «no conviene apretar más» («Давить сильнее не стоит»), la pista ya cede mucho. No subas Amount: mejor separa los instrumentos a mano (cada uno en su frecuencia) o decide quién manda en ese rango.
+@g.stereo_rule
+<b>La regla principal del estéreo:</b> lo que sostiene la mezcla en el centro —bombo, bajo, voz principal, caja, solo— debe quedarse en el centro: dales <b>Space Amount 0% o muy poco</b>. Abre bien lo que forma el fondo: pads, coros, teclados. Así la imagen estéreo no se deshace y la mezcla suena igual de bien en estéreo y en mono.
+@g.th_inst
+Instrumento (cede)
+@g.th_mode
+Modo
+@g.th_more
+Además
+@g.i_bass
+Bombo, bajo, 808, sub
+@g.i_bass_sp
+0%: graves estrictamente en mono
+@g.i_bass_more
+Velocidad más cerca de Duck; Bass Mono 150–200 Hz
+@g.i_vox
+Voz principal
+@g.i_vox_am
+normalmente es la referencia; si cede: Amount 20–40%, <b>Space 0–20%</b>, la voz en el centro
+@g.i_snare
+Caja, hi-hat, percusión
+@g.i_snare_sp
+<b>0–40%</b>: el ataque sigue nítido y en su sitio
+@g.i_snare_mode
+Spread (no Decorrelate)
+@g.i_bvox
+Coros
+@g.i_bvox_sp
+80–120%: coros a los lados, voz principal en el centro
+@g.i_gtr
+Una guitarra / teclado en el centro
+@g.i_gtr_mode
+Spread o Pan Away
+@g.i_dbl
+Guitarras dobladas (ya en L / R)
+@g.i_dbl_sp
+<b>30–60%</b>: ya son anchas; más daría «papilla» y un hueco en mono
+@g.i_keys
+Piano estéreo, teclados
+@g.i_pads
+Pads, cuerdas, colchones
+@g.i_pads_sp
+120–200%: fondo ancho, centro limpio
+@g.i_pads_mode
+Spread; synth mono: Decorrelate
+@g.i_lead
+Lead de synth, solo
+@g.i_lead_am
+normalmente es la referencia; si cede: <b>Space 0–50%</b>, el solo en el centro
+@g.w_mono
+<b>Comprueba el mono.</b> Mira la pérdida en mono en el Hub. Si es peor que −1,5 dB, baja Space Amount en las pistas más anchas (o Space Amount en el Hub), o pon Mono Safety a 3 dB.
+@g.w_decor
+<b>Decorrelate</b> es solo para fondos (pads, synths mono). En batería, bajo y voz difumina el ataque y el centro.
+@g.w_res
+<b>Una resonancia aguda</b> (una guitarra que silba contra la voz, un synth que pita): Sharp 60–80% en esa pista, un recorte estrecho justo en el conflicto.
+@g.f1_q
+«Hub no encontrado»
+@g.f1_a
+El Hub no está en el máster, o Track y Hub son de compilaciones distintas. Sin el Hub, las pistas funcionan con normalidad.
+@g.f2_q
+Sin nombre de pista
+@g.f2_a
+Haz clic en el nombre y escribe el tuyo. En Expert, abajo a la derecha, ves lo que envió el DAW.
+@g.f3_q
+Latencia
+@g.f3_a
+30 ms de anticipación: la pista cede antes del ataque de la referencia. El DAW la compensa por sí mismo.
+@g.f4_q
+Consumo
+@g.f4_a
+~1–3% de un núcleo por pista a 48 kHz. Funciona a 44,1–192 kHz.
+@g.f5_q
+El sonido tras una actualización
+@g.f5_a
+Con Sharp al 0% el proceso coincide bit a bit con las versiones anteriores; una prueba automática lo comprueba.
+@g.more_faq
+Más respuestas en la página de <a href="faq.html">Preguntas</a>.
+
+@rd.h1
+Lo hecho y lo que viene
+@rd.lead
+FreqFreaks se desarrolla en abierto: cada cambio en el sonido pasa primero por el laboratorio de calidad, con mediciones de antes y después, y los proyectos guardados no deben romperse nunca.
+@rd.done
+hecho
+@rd.now
+ahora
+@rd.next
+después
+@rd.later
+más adelante
+@rd.a_h
+Etapas 0 y 1: la base
+@rd.a1
+Instancias conectadas por memoria compartida: sin sidechain, también entre procesos.
+@rd.a2
+Modelo de enmascaramiento audible, presupuesto de liberación, Space que conserva la energía y EQ en bandas fijas.
+@rd.a3
+Sharp con modo estrecho, escucha Delta y de referencia, compensación de volumen, lookahead de 30 ms.
+@rd.a4
+Hub: controles generales, A/B, pérdida en mono, mapa de enmascaramiento, matriz, mapa estéreo y diagnóstico.
+@rd.a5
+Nombre y color de la pista desde el DAW, también en Studio One.
+@rd.b_h
+Auditoría DSP y laboratorio de calidad
+@rd.b1
+Una auditoría técnica con mediciones y un laboratorio de 9 secciones en CI en Windows, macOS y Linux.
+@rd.b2
+Control en cada fotograma de análisis sin depender del búfer; NaN/Inf en la entrada ya no estropean la salida.
+@rd.b3
+Modos <code>stems</code> y <code>compare</code>: pasa tus propios stems por el laboratorio.
+@rd.c_h
+Fiabilidad y compatibilidad
+@rd.c1
+Pruebas en Ableton, Logic (AU), Reaper y Bitwig: latencia, bypass, nombre de pista, guardado del proyecto.
+@rd.c2
+Pasar el laboratorio por stems reales y escuchar.
+@rd.c3
+Análisis de la referencia con marcas de tiempo: la respuesta no depende del búfer ni del orden de las pistas.
+@rd.c4
+Sin picos de CPU a 192 kHz y con búferes pequeños.
+@rd.d_h
+Mejorar el núcleo
+@rd.d1
+Un limitador de correlación en Space: menos fase, mejor mono.
+@rd.d2
+Calibrar el modelo de sonoridad: Auto y A/B más honestos.
+@rd.d3
+Enmascaramiento temporal: menos «respiración» en la batería; un decorrelador plano para auriculares.
+@rd.e_h
+Etapa 2: nuevas funciones DSP
+@rd.e1
+Modos Harmonic y HQ, protección de transitorios y formantes.
+@rd.e2
+Fair share: reparto conjunto entre pistas a través del Hub.
+@rd.e3
+Learn sobre toda la canción, análisis multirresolución en los graves.
+@rd.f_h
+Etapa 3: asistente y formatos
+@rd.f1
+Un asistente en el Hub: ajustes sugeridos a partir del diagnóstico, con explicación; la decisión sigue siendo tuya.
+@rd.f2
+Reconocimiento de instrumentos.
+@rd.f3
+Formatos CLAP y AAX.
+@rd.note
+El plan detallado con criterios de prueba (en ruso) está en <a href="https://github.com/AlLayan-cyber/Freqfreaks/blob/HEAD/docs/research/05-roadmap.md">docs/research/05-roadmap.md</a>. ¿Quieres ayudar? Envía stems para el laboratorio o un informe de cómo funciona en tu DAW a través de <a href="https://github.com/AlLayan-cyber/Freqfreaks/issues">Issues</a>.
+
+@fq.h1
+Preguntas y respuestas
+@fq.lead
+¿No encuentras la respuesta? Abre un <a href="https://github.com/AlLayan-cyber/Freqfreaks/issues">issue en GitHub</a>.
+@fq.sec1
+General
+@fq.sec2
+Trabajo en el DAW
+@fq.sec3
+Sonido
+@fq.q1
+¿De verdad es gratis?
+@fq.a1
+Sí. FreqFreaks se distribuye bajo la GNU GPL v3 o posterior: puedes usarlo en cualquier proyecto, también comercial, y estudiar y modificar el código fuente. No hay garantía, como en cualquier software libre.
+@fq.q2
+¿En qué se diferencia de un EQ dinámico con sidechain?
+@fq.a2
+No hace falta ruteo: las copias del plugin se encuentran solas. La liberación sigue un modelo de enmascaramiento audible, solo donde la referencia se ahoga de verdad. Y primero se abre el sonido en estéreo (Space); el EQ solo completa el resto, así que hay menos «agujeros» en el timbre.
+@fq.q3
+¿Hay que poner Track también en la voz (la referencia)?
+@fq.a3
+Sí. En una referencia Track no recorta nada (su «Cede ante» está en «нет», ninguna), pero publica su espectro para las demás. Sin él, la guitarra no tiene en qué basarse.
+@fq.q4
+¿El Hub es obligatorio?
+@fq.a4
+No. Sin el Hub las pistas funcionan con normalidad. El Hub añade controles generales, un mapa de conflictos, la pérdida en mono e indicaciones para toda la mezcla.
+@fq.q5
+El Hub dice «Hub no encontrado»
+@fq.a5
+El Hub no está en el máster, o Track y Hub son de compilaciones distintas. Instala los dos plugins del mismo archivo y actualízalos juntos.
+@fq.q6
+No aparece el nombre de la pista
+@fq.a6
+Haz clic en el nombre y escribe el tuyo: tiene prioridad sobre lo que envía el DAW. En modo Expert, abajo a la derecha, ves lo que pasó el DAW. Studio One es compatible mediante la extensión de PreSonus.
+@fq.q7
+¿De dónde sale la latencia?
+@fq.a7
+30 ms de anticipación: la pista deja sitio antes del ataque de la referencia. La latencia se comunica al DAW, que la compensa por sí mismo.
+@fq.q8
+¿Cuánta CPU consume?
+@fq.a8
+Alrededor del 1–3% de un núcleo por pista a 48 kHz. Funciona a 44,1–192 kHz. El bloque más pesado con búfer de 32 usa menos del 20% de su tiempo; una prueba automática lo vigila.
+@fq.q9
+¿En qué DAW se ha probado?
+@fq.a9
+Los plugins se comprueban con una prueba automática que carga el VST3 como un DAW, en Windows, macOS y Linux. Las pruebas a mano en Reaper, Ableton, Logic y Bitwig aún están por hacer; los informes son muy bienvenidos.
+@fq.q10
+macOS no deja abrir el plugin
+@fq.a10
+El plugin aún no está firmado por Apple. Quita la cuarentena con el comando de la sección <a href="download.html#install">Instalación</a> y vuelve a escanear los plugins.
+@fq.q11
+¿La interfaz está en español?
+@fq.a11
+Todavía no: la interfaz del plugin está en ruso. Este sitio y la <a href="guide.html">guía</a> dan cada etiqueta en español junto con el original ruso, para que la encuentres en la ventana.
+@fq.q12
+La mezcla suena más baja en mono
+@fq.a12
+Mira la pérdida en mono en el Hub. Si es peor que −1,5 dB, baja Space Amount en las pistas más anchas (o en el Hub), o pon Mono Safety a 3 dB. Mantén bajo, bombo y voz principal con Space Amount al 0%.
+@fq.q13
+La guitarra silba contra la voz, un synth pita
+@fq.a13
+Pon Sharp al 60–80% en esa pista: un recorte estrecho cae justo sobre el conflicto y lo sigue.
+@fq.q14
+¿Sonarán distinto los proyectos antiguos tras una actualización?
+@fq.a14
+Con Sharp al 0% el proceso coincide bit a bit con las versiones anteriores; una prueba automática lo comprueba. Los nuevos modelos de sonido solo se activan mediante una marca de versión en el estado del plugin. Y recuerda: la escucha Delta solo saca lo que se quitó; vuelve al modo normal antes de exportar.
+
+@nf.h1
+Esta frecuencia está libre
+@nf.p
+Aquí no hay nada: la página se ha movido o nunca existió.
+@nf.home
+Inicio
+
+@js.shot
+Captura
+@js.close
+Cerrar
+@js.mb
+MB
+@js.kb
+KB
+@js.meta
+{tag} · {size} · descargas: {n}
+@js.no_build
+La versión {tag} no tiene compilación para este sistema
+@js.soon
+Muy pronto
+@js.release_ok
+Última versión: <b>{tag}</b> del {date} · <a href="{url}">novedades</a>
+@js.release_none
+Aún no se ha publicado la primera versión. Las compilaciones de prueba están en <a href="{actions}">GitHub Actions</a> (requiere iniciar sesión en GitHub).
+@js.release_fail
+No se pudo obtener la versión de GitHub. Los enlaces de abajo llevan a la última versión; las compilaciones de prueba están en <a href="{actions}">GitHub Actions</a> (requiere iniciar sesión en GitHub).
+@js.copy
+Copiar
+@js.copied
+Copiado
+@js.copy_sel
+Seleccionado: pulsa Ctrl+C
+@js.copy_aria
+Copiar los comandos

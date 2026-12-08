@@ -1,0 +1,202 @@
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">{{home.eyebrow}} · v{{@version}}</div>
+        <h1>{{home.h1}}</h1>
+        <p class="lead">{{home.lead}}</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="download.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            <span>{{home.cta_download}}</span>
+          </a>
+          <a class="btn btn-ghost" href="guide.html">{{home.cta_guide}}</a>
+        </div>
+        <ul class="chips" aria-label="{{home.chips_aria}}">
+          <li class="chip">VST3</li><li class="chip">AU</li><li class="chip">LV2</li><li class="chip">Standalone</li>
+          <li class="chip">Windows</li><li class="chip">macOS</li><li class="chip">Linux</li>
+        </ul>
+      </div>
+
+      <figure class="demo" aria-label="{{home.demo_aria}}" style="margin:0">
+        <div class="demo-head">
+          <span class="dot" style="background:#60a5fa"></span><b>{{home.demo_track}}</b> {{home.demo_yields}}
+          <span class="dot" style="background:var(--ref)"></span><b>{{home.demo_ref}}</b>
+          <span class="ab" role="group" aria-label="{{home.demo_ab}}">
+            <button type="button" data-ab="a" aria-pressed="false">A</button>
+            <button type="button" data-ab="b" aria-pressed="true">B</button>
+          </span>
+        </div>
+        <canvas id="demo" role="img" aria-label="{{home.demo_canvas}}"></canvas>
+        <figcaption class="legend">
+          <span><i style="background:rgba(96,165,250,.7)"></i>{{home.lg_before}}</span>
+          <span><i style="background:#e6eaf0"></i>{{home.lg_after}}</span>
+          <span><i class="dash"></i>{{home.lg_ref}}</span>
+          <span><i style="background:var(--space)"></i>Space</span>
+          <span><i style="background:var(--eq)"></i>EQ</span>
+          <span><i style="background:var(--red)"></i>{{home.lg_miss}}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">{{home.why_k}}</div>
+        <h2>{{home.why_h}}</h2>
+        <p>{{home.why_p}}</p>
+      </div>
+      <div class="grid g3">
+        <div class="card accent-ref reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.5l6.8-3M8.6 13.5l6.8 3"/></svg></div>
+          <h3>{{home.why1_h}}</h3>
+          <p>{{home.why1_p}}</p>
+        </div>
+        <div class="card accent-space reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3dd6c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div>
+          <h3>{{home.why2_h}}</h3>
+          <p>{{home.why2_p}}</p>
+        </div>
+        <div class="card accent-eq reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3 0 3-6 6-6s3 12 6 12 3-6 6-6"/></svg></div>
+          <h3>{{home.why3_h}}</h3>
+          <p>{{home.why3_p}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plugins" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">{{home.pl_k}}</div>
+        <h2>{{home.pl_h}}</h2>
+        <p>{{home.pl_p}}</p>
+      </div>
+
+      <div class="product reveal" id="track">
+        <div>
+          <span class="tag" style="background:rgba(61,214,198,.12);color:var(--space)">FreqFreaks Track</span>
+          <h3 style="font-size:1.6rem">{{home.tr_h}}</h3>
+          <ul>
+            <li>{{home.tr_1}}</li>
+            <li>{{home.tr_2}}</li>
+            <li>{{home.tr_3}}</li>
+            <li>{{home.tr_4}}</li>
+            <li>{{home.tr_5}}</li>
+            <li>{{home.tr_6}}</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="guide.html#track">{{home.tr_more}} →</a>
+        </div>
+        <a class="shot" href="{{@root}}img/screens/track.png" data-zoom><img src="{{@root}}img/screens/track.png" alt="{{home.tr_alt}}" width="2240" height="1720" loading="lazy"></a>
+      </div>
+
+      <div class="product flip reveal" id="hub">
+        <div>
+          <span class="tag" style="background:rgba(232,121,249,.12);color:var(--ref)">FreqFreaks Hub</span>
+          <h3 style="font-size:1.6rem">{{home.hb_h}}</h3>
+          <ul>
+            <li>{{home.hb_1}}</li>
+            <li>{{home.hb_2}}</li>
+            <li>{{home.hb_3}}</li>
+            <li>{{home.hb_4}}</li>
+            <li>{{home.hb_5}}</li>
+            <li>{{home.hb_6}}</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="guide.html#hub">{{home.hb_more}} →</a>
+        </div>
+        <a class="shot" href="{{@root}}img/screens/hub-map.png" data-zoom><img src="{{@root}}img/screens/hub-map.png" alt="{{home.hb_alt}}" width="2560" height="1600" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">{{home.how_k}}</div>
+        <h2>{{home.how_h}}</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><b>{{home.st1_h}}</b>{{home.st1_p}}</li>
+        <li class="reveal"><b>{{home.st2_h}}</b>{{home.st2_p}}</li>
+        <li class="reveal"><b>{{home.st3_h}}</b>{{home.st3_p}}</li>
+        <li class="reveal"><b>{{home.st4_h}}</b>{{home.st4_p}}</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">{{home.ft_k}}</div>
+        <h2>{{home.ft_h}}</h2>
+      </div>
+      <div class="grid g3">
+        <div class="card reveal"><h3>{{home.f1_h}}</h3><p>{{home.f1_p}}</p></div>
+        <div class="card reveal"><h3>{{home.f2_h}}</h3><p>{{home.f2_p}}</p></div>
+        <div class="card reveal"><h3>{{home.f3_h}}</h3><p>{{home.f3_p}}</p></div>
+        <div class="card reveal"><h3>{{home.f4_h}}</h3><p>{{home.f4_p}}</p></div>
+        <div class="card reveal"><h3>{{home.f5_h}}</h3><p>{{home.f5_p}}</p></div>
+        <div class="card reveal"><h3>{{home.f6_h}}</h3><p>{{home.f6_p}}</p></div>
+        <div class="card reveal"><h3>{{home.f7_h}}</h3><p>{{home.f7_p}}</p></div>
+        <div class="card reveal"><h3>{{home.f8_h}}</h3><p>{{home.f8_p}}</p></div>
+        <div class="card reveal"><h3>{{home.f9_h}}</h3><p>{{home.f9_p}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">{{home.gl_k}}</div>
+        <h2>{{home.gl_h}}</h2>
+        <p>{{home.gl_p}}</p>
+      </div>
+      <div class="gallery">
+        <figure class="reveal"><a class="shot" href="{{@root}}img/screens/track.png" data-zoom><img src="{{@root}}img/screens/track.png" alt="{{home.g1_alt}}" width="2240" height="1720" loading="lazy"></a><figcaption>{{home.g1}}</figcaption></figure>
+        <figure class="reveal"><a class="shot" href="{{@root}}img/screens/hub-map.png" data-zoom><img src="{{@root}}img/screens/hub-map.png" alt="{{home.g2_alt}}" width="2560" height="1600" loading="lazy"></a><figcaption>{{home.g2}}</figcaption></figure>
+        <figure class="reveal"><a class="shot" href="{{@root}}img/screens/hub-panel.png" data-zoom><img src="{{@root}}img/screens/hub-panel.png" alt="{{home.g3_alt}}" width="2560" height="1600" loading="lazy"></a><figcaption>{{home.g3}}</figcaption></figure>
+        <figure class="reveal"><a class="shot" href="{{@root}}img/screens/about.png" data-zoom><img src="{{@root}}img/screens/about.png" alt="{{home.g4_alt}}" width="2240" height="1720" loading="lazy"></a><figcaption>{{home.g4}}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">{{home.sp_k}}</div>
+        <h2>{{home.sp_h}}</h2>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="specs">
+          <tr><th>{{home.sp_plugins}}</th><td>FreqFreaks Track, FreqFreaks Hub</td></tr>
+          <tr><th>Windows</th><td>VST3, Standalone (x64)</td></tr>
+          <tr><th>macOS</th><td>VST3, AU, Standalone ({{home.sp_mac}})</td></tr>
+          <tr><th>Linux</th><td>VST3, LV2, Standalone</td></tr>
+          <tr><th>{{home.sp_sr}}</th><td>{{home.sp_sr_v}}</td></tr>
+          <tr><th>{{home.sp_lat}}</th><td>{{home.sp_lat_v}}</td></tr>
+          <tr><th>{{home.sp_cpu}}</th><td>{{home.sp_cpu_v}}</td></tr>
+          <tr><th>{{home.sp_lic}}</th><td>{{home.sp_lic_v}}</td></tr>
+          <tr><th>{{home.sp_test}}</th><td>{{home.sp_test_v}}</td></tr>
+        </table>
+      </div>
+      <div class="note warn reveal" style="margin-top:22px">
+        <p>{{home.status}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>{{home.cta_h}}</h2>
+        <p>{{home.cta_p}}</p>
+        <div class="row">
+          <a class="btn btn-primary" href="download.html">{{home.cta_btn}}</a>
+          <a class="btn btn-ghost" href="https://github.com/AlLayan-cyber/Freqfreaks">{{home.cta_src}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

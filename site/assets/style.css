@@ -308,3 +308,24 @@ pre .copy { position: absolute; top: 8px; right: 8px; font: 650 .78rem var(--fon
 pre .copy:hover { color: var(--text); border-color: var(--dim); }
 pre .copy.ok { color: var(--space); border-color: rgba(61, 214, 198, .5); }
 .os .hint { display: block; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(245, 165, 36, .08); border: 1px solid rgba(245, 165, 36, .3); color: var(--dim); font-size: .86rem; }
+
+/* language menu */
+.lang { position: relative; }
+.lang summary { list-style: none; display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--dim); padding: 8px 10px; border-radius: 8px; font-weight: 650; font-size: .9rem; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { color: var(--text); background: var(--raised); }
+.lang summary svg { width: 18px; height: 18px; }
+.lang ul { position: absolute; right: 0; top: calc(100% + 6px); min-width: 170px; list-style: none; margin: 0; padding: 6px; background: var(--panel); border: 1px solid var(--border-2); border-radius: 12px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .8); z-index: 60; }
+.lang ul a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--dim); }
+.lang ul a:hover { background: var(--raised); color: var(--text); text-decoration: none; }
+.lang ul a[aria-current] { color: var(--space); }
+@media (max-width: 820px) {
+  .lang ul { position: static; box-shadow: none; margin-top: 4px; display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* "this site is in your language" bar */
+.lang-suggest { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 120; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); background: var(--panel); border: 1px solid var(--border-2); border-radius: 14px; padding: 10px 12px 10px 18px; box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .9); font-size: .95rem; }
+.lang-suggest[hidden] { display: none; }
+
+/* grid and doc columns may shrink below their content (wide code and tables scroll inside) */
+.grid > *, .doc > *, .os-grid > *, .product > * { min-width: 0; }

@@ -1,0 +1,131 @@
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="kicker">{{dl.k}}</div>
+      <h1>{{dl.h1}}</h1>
+      <p>{{dl.lead}}</p>
+    </div>
+  </div>
+
+  <section style="padding-top:12px">
+    <div class="wrap">
+      <p class="release-bar" id="release-status" aria-live="polite"><span class="pulse"></span>{{dl.checking}}</p>
+
+      <div class="os-grid">
+        <div class="os" data-os-card="windows">
+          <span class="badge">{{dl.yours}}</span>
+          <svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1l7.4-1v7.2H3V5.1zm0 13.8l7.4 1v-7.1H3v6.1zm8.2 1.1L21 21.4v-8.6h-9.8V20zm0-15.9v7.2H21V2.6l-9.8 1.5z"/></svg>
+          <h3>Windows</h3>
+          <div class="formats">{{dl.win_f}}</div>
+          <a class="btn btn-primary" data-label="Windows" href="https://github.com/AlLayan-cyber/Freqfreaks/releases/latest/download/FreqFreaks-windows.zip">{{dl.zip}}</a>
+          <div class="meta"></div>
+        </div>
+        <div class="os" data-os-card="macos">
+          <span class="badge">{{dl.yours}}</span>
+          <svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+          <h3>macOS</h3>
+          <div class="formats">{{dl.mac_f}}
+            <span class="hint">{{dl.mac_hint}} <a href="#install" data-tab="macos">{{dl.mac_hint_link}} →</a></span>
+          </div>
+          <a class="btn btn-primary" data-label="macOS" href="https://github.com/AlLayan-cyber/Freqfreaks/releases/latest/download/FreqFreaks-macos.zip">{{dl.zip}}</a>
+          <div class="meta"></div>
+        </div>
+        <div class="os" data-os-card="linux">
+          <span class="badge">{{dl.yours}}</span>
+          <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg>
+          <h3>Linux</h3>
+          <div class="formats">{{dl.lin_f}}</div>
+          <a class="btn btn-primary" data-label="Linux" href="https://github.com/AlLayan-cyber/Freqfreaks/releases/latest/download/FreqFreaks-linux.zip">{{dl.zip}}</a>
+          <div class="meta"></div>
+        </div>
+      </div>
+
+      <p class="dim" style="margin-top:20px;font-size:.92rem">{{dl.more}}</p>
+    </div>
+  </section>
+
+  <section id="install" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">{{dl.in_k}}</div>
+        <h2>{{dl.in_h}}</h2>
+        <p>{{dl.in_p}}</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="{{dl.tabs_aria}}">
+        <button type="button" role="tab" id="tab-win" data-os="windows" aria-controls="p-win" aria-selected="true">Windows</button>
+        <button type="button" role="tab" id="tab-mac" data-os="macos" aria-controls="p-mac" aria-selected="false" tabindex="-1">macOS</button>
+        <button type="button" role="tab" id="tab-linux" data-os="linux" aria-controls="p-linux" aria-selected="false" tabindex="-1">Linux</button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-win" aria-labelledby="tab-win">
+        <ol>
+          <li>{{dl.w1}}</li>
+          <li>{{dl.w2}}</li>
+          <li>{{dl.w3}}</li>
+          <li>{{dl.w4}}</li>
+        </ol>
+        <div class="note warn"><p>{{dl.w_note}}</p></div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-mac" aria-labelledby="tab-mac" hidden>
+        <ol>
+          <li>{{dl.m1}}</li>
+          <li>{{dl.m2}}</li>
+          <li>{{dl.m3}}</li>
+          <li>{{dl.m4}}</li>
+        </ol>
+<pre><code>sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/FreqFreaks*
+sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/Components/FreqFreaks*</code></pre>
+        <p class="dim">{{dl.m_after}}</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-linux" aria-labelledby="tab-linux" hidden>
+        <ol>
+          <li>{{dl.l1}}</li>
+          <li>{{dl.l2}}</li>
+          <li>{{dl.l3}}</li>
+          <li>{{dl.l4}}</li>
+        </ol>
+<pre><code>unzip FreqFreaks-linux.zip -d FreqFreaks
+mkdir -p ~/.vst3 ~/.lv2
+cp -r FreqFreaks/*.vst3 ~/.vst3/
+cp -r FreqFreaks/*.lv2 ~/.lv2/</code></pre>
+      </div>
+
+      <div class="note danger" style="margin-top:24px">
+        <p>{{dl.same_build}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="card">
+          <h3>{{dl.req_h}}</h3>
+          <ul class="dim" style="padding-left:1.2em;margin:0">
+            <li>{{dl.req1}}</li>
+            <li>{{dl.req2}}</li>
+            <li>{{dl.req3}}</li>
+            <li>{{dl.req4}}</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>{{dl.src_h}}</h3>
+          <p>{{dl.src_p}}</p>
+<pre><code>git clone https://github.com/AlLayan-cyber/Freqfreaks
+cd Freqfreaks
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release</code></pre>
+          <p>{{dl.src_more}}</p>
+        </div>
+      </div>
+      <div class="cta-band" style="margin-top:40px">
+        <h2>{{dl.next_h}}</h2>
+        <p>{{dl.next_p}}</p>
+        <div class="row"><a class="btn btn-primary" href="guide.html">{{dl.next_guide}}</a><a class="btn btn-ghost" href="faq.html">{{dl.next_faq}}</a></div>
+      </div>
+    </div>
+  </section>
+</main>

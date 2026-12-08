@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="{{@htmllang}}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{@title}}</title>
+<meta name="description" content="{{@desc}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{@title}}">
+<meta property="og:description" content="{{@desc}}">
+<meta property="og:image" content="{{@root}}img/screens/track.png">
+<meta property="og:locale" content="{{@oglocale}}">
+<meta name="theme-color" content="#0b0e13">
+{{@alternates}}
+<link rel="icon" href="{{@root}}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{@root}}assets/style.css">
+<script>window.FF={{@jsdata}};</script>
+</head>
+<body>
+<a class="skip" href="#main">{{nav.skip}}</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="{{nav.home_aria}}">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><rect x="25.5" y="25" width="8" height="50" rx="4" fill="#0b0e13"/><rect x="46" y="37.5" width="8" height="25" rx="4" fill="#0b0e13"/><rect x="62.5" y="12" width="9.5" height="76" rx="4.75" fill="#0b0e13"/></svg>
+      <span>FreqFreaks<small>MOON AUDIO ENGINEERING</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="{{nav.menu}}" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="{{nav.aria}}">
+      <a href="index.html#features">{{nav.features}}</a>
+      <a href="guide.html">{{nav.guide}}</a>
+      <a href="roadmap.html">{{nav.roadmap}}</a>
+      <a href="faq.html">{{nav.faq}}</a>
+      <a href="https://github.com/AlLayan-cyber/Freqfreaks">GitHub</a>
+      <details class="lang">
+        <summary aria-label="{{nav.language}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg><span>{{@langcode}}</span></summary>
+        <ul>{{@langmenu}}</ul>
+      </details>
+      <a class="btn btn-primary btn-sm" href="download.html">{{nav.download}}</a>
+    </nav>
+  </div>
+</header>
+
+{{@body}}
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="moon">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><rect x="25.5" y="25" width="8" height="50" rx="4" fill="#0b0e13"/><rect x="46" y="37.5" width="8" height="25" rx="4" fill="#0b0e13"/><rect x="62.5" y="12" width="9.5" height="76" rx="4.75" fill="#0b0e13"/></svg>
+          MOON AUDIO ENGINEERING
+        </div>
+        <p>{{foot.about}}</p>
+      </div>
+      <div>
+        <h4>{{foot.plugins}}</h4>
+        <ul>
+          <li><a href="index.html#track">FreqFreaks Track</a></li>
+          <li><a href="index.html#hub">FreqFreaks Hub</a></li>
+          <li><a href="download.html">{{nav.download}}</a></li>
+          <li><a href="roadmap.html">{{nav.roadmap}}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{{foot.help}}</h4>
+        <ul>
+          <li><a href="guide.html">{{nav.guide}}</a></li>
+          <li><a href="download.html#install">{{foot.install}}</a></li>
+          <li><a href="faq.html">{{foot.faq}}</a></li>
+          <li><a href="https://github.com/AlLayan-cyber/Freqfreaks/issues">{{foot.issue}}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{{foot.code}}</h4>
+        <ul>
+          <li><a href="https://github.com/AlLayan-cyber/Freqfreaks">{{foot.source}}</a></li>
+          <li><a href="https://github.com/AlLayan-cyber/Freqfreaks/tree/HEAD/docs/research">{{foot.research}}</a></li>
+          <li><a href="https://github.com/AlLayan-cyber/Freqfreaks/blob/HEAD/LICENSE">{{foot.license}}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© <span data-year>2026</span> Moon Audio Engineering. {{foot.fine}}</span>
+      <span>{{foot.version}} {{@version}} · {{foot.juce}}</span>
+    </div>
+  </div>
+</footer>
+<div class="lang-suggest" hidden></div>
+<script src="{{@root}}assets/main.js" defer></script>
+</body>
+</html>

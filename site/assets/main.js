@@ -7,6 +7,42 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FF = window.FF || { lang: "ru", t: {}, langs: {} };
+  var ACTIONS = "https://github.com/" + REPO + "/actions/workflows/build.yml";
+  function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  // A text of this page's language; {name} is filled from vars (escaped unless the text is the HTML).
+  function t(key, vars) {
+    var s = FF.t[key] || key;
+    return s.replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; });
+  }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- language menu ---------- */
+  var langMenu = $("details.lang");
+  if (langMenu) {
+    document.addEventListener("click", function (e) { if (!langMenu.contains(e.target)) langMenu.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") langMenu.open = false; });
+  }
+  $$("[data-lang]").forEach(function (a) {
+    a.addEventListener("click", function () { store("ff-lang", a.dataset.lang); });
+  });
+
+  // First visit in another language: offer (never force) the visitor's own language.
+  (function suggestLanguage() {
+    var bar = $(".lang-suggest");
+    if (!bar || store("ff-lang")) return;
+    var wanted = (navigator.languages || [navigator.language || ""]).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+    var pick = null;
+    for (var i = 0; i < wanted.length && !pick; i++) if (FF.langs[wanted[i]]) pick = wanted[i];
+    if (!pick || pick === FF.lang) return;
+    var L = FF.langs[pick];
+    bar.setAttribute("lang", L.html);
+    bar.innerHTML = '<span>' + esc(L.suggest) + '</span><a class="btn btn-primary btn-sm" href="' + esc(L.href) + '">' + esc(L.switch) +
+      '</a><button type="button" class="btn btn-ghost btn-sm">' + esc(L.stay) + '</button>';
+    bar.hidden = false;
+    $("a", bar).addEventListener("click", function () { store("ff-lang", pick); });
+    $("button", bar).addEventListener("click", function () { store("ff-lang", FF.lang); bar.hidden = true; });
+  })();
 
   /* ---------- mobile navigation ---------- */
   var toggle = $(".nav-toggle"), nav = $(".nav");
@@ -36,8 +72,8 @@
   box.className = "lightbox";
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
-  box.setAttribute("aria-label", "Скриншот");
-  box.innerHTML = '<img alt=""><button type="button" aria-label="Закрыть">×</button>';
+  box.setAttribute("aria-label", t("shot"));
+  box.innerHTML = '<img alt=""><button type="button" aria-label="' + esc(t("close")) + '">×</button>';
   document.body.appendChild(box);
   var lastFocus = null;
   function closeBox() { box.classList.remove("open"); if (lastFocus) lastFocus.focus(); }
@@ -94,13 +130,13 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "copy";
-    btn.textContent = "Копировать";
-    btn.setAttribute("aria-label", "Скопировать команды");
+    btn.textContent = t("copy");
+    btn.setAttribute("aria-label", t("copy_aria"));
     pre.appendChild(btn);
     function done(ok) {
-      btn.textContent = ok ? "Скопировано" : "Выделено — нажми Ctrl+C";
+      btn.textContent = ok ? t("copied") : t("copy_sel");
       btn.classList.toggle("ok", ok);
-      setTimeout(function () { btn.textContent = "Копировать"; btn.classList.remove("ok"); }, 2000);
+      setTimeout(function () { btn.textContent = t("copy"); btn.classList.remove("ok"); }, 2000);
     }
     function selectText() {
       var r = document.createRange(); r.selectNodeContents(code);
@@ -142,9 +178,12 @@
     if (/linux|x11/.test(s)) return "linux";
     return null;
   }
-  function fmtSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " МБ" : Math.round(b / 1024) + " КБ"; }
+  var locale = (FF.langs[FF.lang] && FF.langs[FF.lang].html) || "ru";
+  function fmtSize(b) {
+    return b > 1048576 ? (b / 1048576).toLocaleString(locale, { maximumFractionDigits: 1 }) + " " + t("mb") : Math.round(b / 1024) + " " + t("kb");
+  }
   function fmtDate(iso) {
-    try { return new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }); }
+    try { return new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }); }
     catch (e) { return iso.slice(0, 10); }
   }
 
@@ -155,10 +194,6 @@
       osCards.forEach(function (c) { if (c.dataset.osCard === os) c.classList.add("detected"); });
       var list = $("[role=tablist]");
       if (list && list.selectTab) list.selectTab(os);
-      $$("[data-primary-download]").forEach(function (a) {
-        var card = $("[data-os-card='" + os + "'] a.btn-primary");
-        if (card) { a.href = card.href; a.querySelector("span").textContent = "Скачать для " + card.dataset.label; }
-      });
     }
 
     var status = $("#release-status");
@@ -172,24 +207,21 @@
           var a = assets[key], btn = $("a.btn-primary", card), meta = $(".meta", card);
           if (a) {
             btn.href = a.browser_download_url;
-            meta.textContent = rel.tag_name + " · " + fmtSize(a.size) + " · скачиваний: " + a.download_count;
+            meta.textContent = t("meta", { tag: rel.tag_name, size: fmtSize(a.size), n: a.download_count.toLocaleString(locale) });
           } else {
-            meta.textContent = "В релизе " + rel.tag_name + " нет сборки для этой системы";
+            meta.textContent = t("no_build", { tag: rel.tag_name });
           }
         });
         var pdf = assets["freqfreaks-manual-ru.pdf"];
         if (pdf) $$("[data-manual-pdf]").forEach(function (l) { l.href = pdf.browser_download_url; });
-        if (status) status.innerHTML = '<span class="pulse ok"></span>Последний релиз: <b>' + rel.tag_name +
-          "</b> от " + fmtDate(rel.published_at) + ' · <a href="' + rel.html_url + '">что нового</a>';
+        if (status) status.innerHTML = '<span class="pulse ok"></span>' +
+          t("release_ok", { tag: esc(rel.tag_name), date: esc(fmtDate(rel.published_at)), url: esc(rel.html_url) });
       })
       .catch(function (err) {
         if (!status) return;
         var none = err && err.message === "404";
-        if (none) osCards.forEach(function (c) { var b = $("a.btn-primary", c); b.setAttribute("aria-disabled", "true"); $(".meta", c).textContent = "Скоро"; });
-        status.innerHTML = '<span class="pulse wait"></span>' + (none
-          ? "Первый релиз ещё не опубликован. Свежие"
-          : "Не удалось получить релиз с GitHub. Ссылки ниже ведут на последний релиз; свежие") +
-          ' тестовые сборки — в <a href="https://github.com/' + REPO + '/actions/workflows/build.yml">GitHub Actions</a> (нужен вход в GitHub).';
+        if (none) osCards.forEach(function (c) { var b = $("a.btn-primary", c); b.setAttribute("aria-disabled", "true"); $(".meta", c).textContent = t("soon"); });
+        status.innerHTML = '<span class="pulse wait"></span>' + t(none ? "release_none" : "release_fail", { actions: ACTIONS });
       });
   }
 
